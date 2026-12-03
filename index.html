@@ -81,6 +81,7 @@ legend{font-family:'Jost',sans-serif;font-weight:500;font-size:.8rem;letter-spac
 .msg.err:not(:empty){background:#FDF0EA}
 .small{font-size:.85rem;color:var(--muted)}
 /* result */
+.steps-intro{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .result{border:1.5px solid var(--fg);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:18px}
 .bars{display:flex;flex-direction:column;gap:12px}
 .barrow{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;font-size:.93rem}
@@ -190,12 +191,13 @@ footer img{height:26px;width:auto}
   <section class="part">
     <span class="eyebrow">Diagnóstico para empresas · gratis</span>
     <h2>¿Cómo está la cultura de tu empresa?</h2>
-    <p class="lead">En 5 minutos ves cómo la percibes tú. Después tu equipo contesta de forma anónima y descubres si lo viven igual.</p>
+    <p class="lead">Descubre qué tan sana está la cultura de trabajo de tu empresa.</p>
+    <ol class="steps-intro"><li><b>Tú</b> contestas 5 preguntas (2 minutos).</li><li><b>Compartes el enlace</b> con al menos 10 colaboradores. Es anónimo.</li><li><b>Recibes el resultado</b>: lo que tú ves y lo que vive tu equipo.</li></ol>
   </section>
 
   <form class="formcard" id="f-reg" name="registro" method="POST" enctype="multipart/form-data" novalidate>
     <input type="hidden" name="form-name" value="registro"><input type="hidden" name="codigo_empresa" id="r-code"><p hidden><label>No llenar <input name="bot-field"></label></p>
-    <div class="formhead"><span class="step">1</span><h3>Registro de tu empresa y diagnóstico del líder</h3><p class="small">Lo contesta el dueño, director o gerente.</p></div>
+    <div class="formhead"><span class="step">1</span><h3>Tú, el líder</h3></div>
     <fieldset><legend>Tus datos</legend>
       <div class="fields">
         <label class="f">Nombre<input name="nombre" required autocomplete="name"></label>
@@ -208,51 +210,27 @@ footer img{height:26px;width:auto}
       <div class="fields">
         <label class="f">Nombre de la empresa<input name="empresa" id="r-emp" required></label>
         <label class="f">Ciudad<input name="ciudad" required></label>
-        <label class="f">Giro<select name="giro"><option>Manufactura</option><option>Comercio</option><option>Servicios</option><option>Salud</option><option>Tecnología</option><option>Alimentos y restaurantes</option><option>Otro</option></select></label>
         <label class="f">Número de empleados<input name="empleados" id="r-n" type="number" min="1" inputmode="numeric" required></label>
       </div>
       <label class="f">Logotipo de tu empresa (opcional)<input name="logo" type="file" accept="image/*"></label>
-      <label class="check"><input type="checkbox" name="mostrar_logo"> Autorizo que Conumano muestre el logotipo de mi empresa en la sección de empresas afiliadas.</label>
+      <label class="check"><input type="checkbox" name="mostrar_logo"> Pueden mostrar mi logo en empresas afiliadas.</label>
     </fieldset>
-    <fieldset><legend>Lo que quieres lograr</legend>
-      <label class="f">¿Cuál es la prioridad de tu empresa para el próximo año?<select name="objetivo" required><option value="">Elige una</option><option>Retener a mi gente y que se comprometa</option><option>Innovar y adaptarnos rápido</option><option>Crecer y vender más</option><option>Hacer las cosas con más orden y calidad</option></select></label>
-      <label class="f">¿Qué quieres lograr con la cultura de trabajo de tu empresa?<textarea name="objetivo_cultura" placeholder="Por ejemplo: que la gente se quede, que se digan las cosas de frente, que haya líderes que me ayuden…"></textarea></label>
-      <label class="f">¿Cuál es tu visión para la empresa en los próximos 5 años?<textarea name="vision"></textarea></label>
-    </fieldset>
-    <fieldset><legend>Lo que te preocupa</legend>
-      <p class="small">Marca todo lo que te preocupa hoy de tu equipo.</p>
-      <div style="display:flex;flex-direction:column;gap:10px"><label class="check"><input type="checkbox" name="pre_rotacion" value="sí"> Se me va la gente (rotación)</label><label class="check"><input type="checkbox" name="pre_compromiso" value="sí"> Falta de compromiso</label><label class="check"><input type="checkbox" name="pre_comunicacion" value="sí"> Mala comunicación</label><label class="check"><input type="checkbox" name="pre_conflictos" value="sí"> Conflictos entre compañeros</label><label class="check"><input type="checkbox" name="pre_lideres" value="sí"> Líderes o jefes sin preparación</label><label class="check"><input type="checkbox" name="pre_ausentismo" value="sí"> Faltas y retardos</label><label class="check"><input type="checkbox" name="pre_desempeno" value="sí"> Bajo desempeño o errores</label><label class="check"><input type="checkbox" name="pre_contratar" value="sí"> Me cuesta encontrar buena gente</label><label class="check"><input type="checkbox" name="pre_estres" value="sí"> Estrés o desgaste del equipo</label><label class="check"><input type="checkbox" name="pre_crecimiento" value="sí"> No sé cómo hacer crecer a mi gente</label><label class="check"><input type="checkbox" name="pre_cambio" value="sí"> Resistencia al cambio</label></div>
-      <div class="fields">
-        <label class="f">¿Cuál te preocupa más?<select name="preocupacion_principal"><option value="">Elige una</option><option>Se me va la gente (rotación)</option><option>Falta de compromiso</option><option>Mala comunicación</option><option>Conflictos entre compañeros</option><option>Líderes o jefes sin preparación</option><option>Faltas y retardos</option><option>Bajo desempeño o errores</option><option>Me cuesta encontrar buena gente</option><option>Estrés o desgaste del equipo</option><option>No sé cómo hacer crecer a mi gente</option><option>Resistencia al cambio</option><option>Otra</option></select></label>
-        <label class="f">¿Otra preocupación?<input name="preocupacion_otra"></label>
-      </div>
-      <label class="f">¿Qué ha pasado recientemente que te hizo buscar ayuda con tu equipo?<textarea name="detonante"></textarea></label>
-    </fieldset>
-    <fieldset id="r-qs"><legend>Diagnóstico del líder</legend>
-      <p class="small">Del 1 (nada de acuerdo) al 5 (totalmente de acuerdo).</p>
-    </fieldset>
-    <fieldset><legend>Tres datos de tu equipo</legend>
-      <div class="fields">
-        <label class="f">¿Cuántas personas se fueron en los últimos 12 meses?<input name="salidas" id="r-sal" type="number" min="0" inputmode="numeric"></label>
-        <label class="f">¿Cuántas conversaciones uno a uno tuviste con tu equipo el mes pasado?<input name="unoauno" type="number" min="0" inputmode="numeric"></label>
-        <label class="f">¿Ya cumplen con la NOM-035?<select name="nom035"><option>Sí</option><option>En proceso</option><option>No</option><option>No sé</option></select></label>
-      </div>
+    <fieldset id="r-qs"><legend>Tu diagnóstico</legend>
+      <p class="small">1 = nada de acuerdo · 5 = totalmente</p>
     </fieldset>
     <div id="r-msg" class="msg err" role="status"></div>
-    <div><button type="submit" class="blue">Ver mi resultado</button></div>
+    <div><button type="submit" class="blue">Enviar y obtener mi código</button></div>
   </form>
 
   <div class="result" id="res" hidden>
-    <div class="formhead"><span class="eyebrow">Tu resultado</span><h3 id="res-title">Así ves la cultura de tu empresa</h3></div>
-    <div class="bars" id="res-bars"></div>
-    <div class="note" id="res-action"></div>
-    <p id="res-rot" class="small"></p>
-    <p><b>Esto es lo que tú percibes. ¿Coincide con lo que vive tu equipo?</b> Tu código de empresa es <span class="code" id="res-code"></span>. Úsalo en el paso 2 para invitar a tu equipo.</p>
+    <div class="formhead"><span class="eyebrow">Listo</span><h3 id="res-title">Ahora invita a tu equipo</h3></div>
+    <p>Tu código: <span class="code" id="res-code"></span></p>
+    <p>Comparte el enlace con <b>al menos 10 colaboradores</b>. Cuando contesten, verás tu resultado y el de tu equipo juntos.</p>
     <p class="small" id="res-save" role="status"></p>
   </div>
 
   <section class="formcard" id="qr">
-    <div class="formhead"><span class="step">2</span><h3>Invita a tu equipo con un QR</h3><p class="small">Cada colaborador contesta desde su propio celular, sin iniciar sesión y de forma anónima. Las respuestas llegarán a la base de datos de Conumano (en construcción).</p></div>
+    <div class="formhead"><span class="step">2</span><h3>Invita a tu equipo</h3><p class="small">Anónimo, desde su celular.</p></div>
     <form id="f-qr" class="fields" novalidate>
       <label class="f">Código de empresa<input id="qr-code" required placeholder="Lo recibes en el paso 1"></label>
       <label class="f">Fecha de cierre<input id="qr-fecha" type="date"></label>
@@ -263,38 +241,24 @@ footer img{height:26px;width:auto}
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
         <p><b>Enlace:</b> <span class="mono" id="qr-link"></span></p>
         <div><button type="button" class="blue" id="qr-copy" style="padding:9px 18px;font-size:.9rem">Copiar enlace</button> <span class="small" id="qr-copied"></span></div>
-        <p><b>Mensaje para compartir con tu equipo:</b></p>
+        <p><b>Mensaje para tu equipo:</b></p>
         <blockquote id="qr-msg"></blockquote>
       </div>
     </div>
     <details>
-      <summary>Cómo aplicarla para que tu equipo se sienta cómodo</summary>
-      <ol style="display:flex;flex-direction:column;gap:6px;padding-left:20px">
-        <li>Anúnciala en persona: para qué es, que es anónima y cuándo cierra.</li>
-        <li>Pega el QR en el comedor o zona de descanso. No lo mandes al grupo de WhatsApp donde está el jefe.</li>
-        <li>Que cada quien conteste desde su celular, en 10 minutos de horario pagado y sin ti presente.</li>
-        <li>Da una semana, con un recordatorio a mitad y otro un día antes del cierre.</li>
-        <li>Meta: 70% del equipo. Con menos de 5 respuestas no mostramos resultados, para cuidar el anonimato.</li>
-        <li>Al final, da las gracias y di cuándo compartirás lo que salió.</li>
-      </ol>
+      <summary>Consejos para aplicarla</summary>
+      <ol style="display:flex;flex-direction:column;gap:6px;padding-left:20px"><li>Anúnciala en persona y di cuándo cierra.</li><li>Pega el QR en el comedor, no en el grupo del jefe.</li><li>Da una semana y mínimo 10 respuestas.</li></ol>
     </details>
   </section>
 
   <form class="formcard" id="f-emp" name="encuesta" method="POST" novalidate>
     <input type="hidden" name="form-name" value="encuesta"><p hidden><label>No llenar <input name="bot-field"></label></p>
-    <div class="formhead"><span class="step">3</span><h3>Encuesta para colaboradores</h3><p class="small">Esto es lo que ve tu equipo al escanear el QR.</p></div>
-    <div class="note">Esta encuesta es anónima y la procesa Conumano, no tu empresa. No pedimos tu nombre ni tu correo. Usamos inteligencia artificial para agrupar las respuestas por temas; antes de hacerlo quitamos cualquier nombre que aparezca. Tu empresa solo verá resultados del grupo, nunca respuestas individuales. Contesta pensando en los últimos 3 meses.</div>
+    <div class="formhead"><span class="step">3</span><h3>Tu equipo</h3><p class="small">Esto ven al escanear el QR.</p></div>
+    <div class="note">Todas las respuestas son anónimas. Tu empresa solo ve el resultado del grupo.</div>
     <div class="fields">
       <label class="f">Código de empresa<input name="empresa_codigo" id="e-code" required></label>
-      <label class="f">Tiempo en la empresa<select name="antiguedad"><option>Menos de 1 año</option><option>1 a 3 años</option><option>Más de 3 años</option></select></label>
-      <label class="f">Área (opcional, solo si tu área tiene 5 personas o más)<input name="area"></label>
     </div>
     <div id="e-qs" style="display:flex;flex-direction:column;gap:18px"></div>
-    <fieldset><legend>En tus palabras</legend>
-      <label class="f">¿Qué es lo mejor de trabajar aquí?<textarea name="ABI-01"></textarea></label>
-      <label class="f">¿Qué cambiarías primero?<textarea name="ABI-02"></textarea></label>
-      <p class="small">Por favor no escribas nombres de personas.</p>
-    </fieldset>
     <div id="e-msg" class="msg" role="status"></div>
     <div><button type="submit" class="blue">Enviar mis respuestas</button></div>
   </form>
@@ -351,19 +315,15 @@ window.addEventListener('hashchange',route);
 function lk(name){var w=el('div','q');var g=el('div','lk');for(var i=1;i<=5;i++){var l=el('label');var r=el('input');r.type='radio';r.name=name;r.value=i;r.setAttribute('aria-label',i);l.appendChild(r);l.appendChild(document.createTextNode(i));g.appendChild(l)}return g}
 function scaleLegend(){var s=el('div','scale');s.appendChild(el('span',null,'Nada de acuerdo'));s.appendChild(el('span',null,'Totalmente'));return s}
 /* diagnóstico del líder */
-var LQ=[['DIA-01','Claridad','Cada persona de mi equipo sabe qué se espera de ella y cómo se mide.'],['DIA-03','Claridad','Me entero de los problemas porque me los dicen, no porque los descubro.'],['IDE-01','Identidad','Mi equipo podría explicar para qué existe esta empresa.'],['IDE-02','Identidad','Lo que premio en los hechos coincide con los valores que digo.'],['COM-01','Comunicación','Mi equipo puede decirme algo incómodo sin miedo a represalias.'],['COM-02','Comunicación','Doy retroalimentación concreta a mi equipo al menos una vez al mes.'],['COM-03','Comunicación','Los conflictos entre compañeros se hablan de frente, no a espaldas.'],['COL-03','Colaboración','Reconozco el buen trabajo con nombre y motivo.'],['SOS-01','Sostenibilidad','Trato a mi equipo como me gustaría que me trataran a mí.'],['SOS-02','Sostenibilidad','Mi equipo ve un camino para crecer aquí.']];
+var LQ=[['DIA-01','Claridad','Cada persona de mi equipo tiene metas claras para la semana y el mes.'],['IDE-01','Identidad','Compartimos con el equipo la visión de la empresa y los objetivos que logramos.'],['COM-01','Comunicación','Los socios, gerentes y líderes recibimos retroalimentación de nuestro equipo.'],['COL-01','Colaboración','Conozco las metas personales de mis colaboradores.'],['SOS-01','Sostenibilidad','Realizamos dinámicas y eventos para fortalecer las relaciones entre colaboradores.']];
 var rq=$('#r-qs');LQ.forEach(function(q,i){var d=el('div','q');d.appendChild(el('p',null,(i+1)+'. '+q[2]));d.appendChild(lk('l_'+q[0]));if(i===0)d.appendChild(scaleLegend());rq.appendChild(d)});
 var ACT={'Claridad':'Esta semana, escribe con cada persona las 3 cosas por las que se mide su trabajo.','Identidad':'En tu próxima junta, explica en 2 minutos para qué existe la empresa y pide a cada quien un ejemplo de cuándo lo vivió.','Comunicación':'Esta semana, pide a cada persona un problema que no se ha dicho y agradece cada respuesta, aunque incomode.','Colaboración':'Este viernes reconoce a una persona frente al equipo, con su nombre y el motivo concreto.','Sostenibilidad':'Agenda este mes una conversación uno a uno de 20 minutos con cada persona sobre cómo quiere crecer.'};
 function mkCode(name){var b=(name||'EMPRESA').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,6)||'EMP';return b+'-'+String(Math.floor(1000+Math.random()*9000))}
 $('#f-reg').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#r-msg');m.textContent='';
- var req=['nombre','puesto','correo','empresa','ciudad','empleados','objetivo'];for(var i=0;i<req.length;i++){if(!f[req[i]].value.trim()){m.textContent='Completa tus datos, los de tu empresa y la prioridad del próximo año.';f[req[i]].focus();return}}
+ var req=['nombre','puesto','correo','empresa','ciudad','empleados'];for(var i=0;i<req.length;i++){if(!f[req[i]].value.trim()){m.textContent='Completa tus datos y los de tu empresa.';f[req[i]].focus();return}}
  var sc={},miss=0;LQ.forEach(function(q){var v=f.querySelector('input[name="l_'+q[0]+'"]:checked');if(!v){miss++;return}(sc[q[1]]=sc[q[1]]||[]).push(+v.value)});
  if(miss){m.textContent='Faltan '+miss+' preguntas del diagnóstico.';return}
- var bars=$('#res-bars');bars.textContent='';var low=null;
- Object.keys(sc).forEach(function(k){var a=sc[k].reduce(function(x,y){return x+y},0)/sc[k].length;sc[k]=a;if(!low||a<sc[low])low=k});
- Object.keys(sc).forEach(function(k){var r=el('div','barrow'+(k===low?' low':''));r.appendChild(el('span',null,k));var t=el('div','track');var i=el('i');i.style.width=((sc[k]-1)/4*100)+'%';t.appendChild(i);r.appendChild(t);r.appendChild(el('b',null,sc[k].toFixed(1)));bars.appendChild(r)});
- $('#res-action').textContent='Tu capa más baja es '+low+'. Una acción para esta semana: '+ACT[low];
- var n=+f.empleados.value,s=f.salidas.value;$('#res-rot').textContent=(s!==''&&n>0)?'Rotación de los últimos 12 meses: '+Math.round(+s/n*100)+'% ('+s+' salidas de '+n+' personas).':'';
+
  var code=mkCode(f.empresa.value);$('#res-code').textContent=code;$('#qr-code').value=code;$('#r-code').value=code;var sv=$('#res-save');sv.textContent='Guardando tu registro…';send(f).then(function(){sv.textContent='Tu registro quedó guardado. Conumano te contactará por correo o WhatsApp.'},function(){sv.textContent='No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.'});
  $('#res').hidden=false;$('#res').scrollIntoView({behavior:'smooth'});
 });
@@ -374,13 +334,13 @@ $('#f-qr').addEventListener('submit',function(e){e.preventDefault();var code=$('
  if(typeof qrcode==='function'){try{var q=qrcode(0,'M');q.addData(url);q.make();box.innerHTML=q.createImgTag(6,2);box.firstChild.alt='Código QR de la encuesta'}catch(err){box.textContent='No se pudo generar el QR.'}}else box.textContent='No se pudo cargar el QR. Usa el enlace.';
  $('#qr-link').textContent=url;
  var f=$('#qr-fecha').value,fecha=f?new Date(f+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}):'[fecha de cierre]';
- $('#qr-msg').textContent='Queremos que este sea un mejor lugar para trabajar, y para eso necesitamos saber cómo lo viven ustedes. Les pido contestar una encuesta de 6 minutos desde su celular: escaneen el QR o entren a '+url+'. Es anónima: no pide nombre ni correo, y yo solo veré resultados del grupo. Contesten con honestidad, lo bueno y lo malo. Tienen hasta el '+fecha+'. Después les comparto lo que salió y lo que vamos a hacer.';
+ $('#qr-msg').textContent='Queremos que este sea un mejor lugar para trabajar. Contesta 5 preguntas desde tu celular (1 minuto): escanea el QR o entra a '+url+'. Todas las respuestas son anónimas: no pide tu nombre y nadie de la empresa ve respuestas individuales. Tienes hasta el '+fecha+' para contestar. Gracias por tu honestidad.';
  $('#qr-out').hidden=false;$('#qr-copied').textContent='';});
 $('#qr-copy').addEventListener('click',function(){var s=$('#qr-link').textContent,m=$('#qr-copied');function sel(){var r=document.createRange();r.selectNodeContents($('#qr-link'));var w=getSelection();w.removeAllRanges();w.addRange(r);m.textContent='Selecciona y copia el enlace.'}
  try{navigator.clipboard.writeText(s).then(function(){m.textContent='Copiado.'},sel)}catch(e){sel()}});
 /* encuesta colaboradores */
-var EQ=[['Claridad',[['DIA-01','Tengo claro qué se espera de mí y cómo se mide.'],['DIA-02','Me entero a tiempo de lo que cambia y me afecta.'],['DIA-03','Los problemas se reconocen abiertamente aquí.']]],['Identidad',[['IDE-01','Puedo explicar para qué existe esta empresa.'],['IDE-02','Lo que aquí se premia coincide con los valores que dicen.'],['IDE-03','Me siento orgulloso de trabajar aquí.']]],['Comunicación',[['COM-01','Puedo hablar con franqueza sin miedo a represalias.'],['COM-02','Recibo retroalimentación útil con regularidad.'],['COM-03','Los conflictos se hablan de frente con la persona involucrada.']]],['Colaboración',[['COL-01','Confío en mis compañeros.'],['COL-02','Las decisiones se explican, aunque no me gusten.'],['COL-03','El buen trabajo se reconoce de forma concreta.']]],['Sostenibilidad',[['SOS-01','Me tratan como me gustaría que me trataran.'],['SOS-02','Veo un camino para crecer aquí.'],['SOS-03','Las mejoras que propongo sí se llevan a cabo.']]]];
-var eq=$('#e-qs'),k=0;EQ.forEach(function(g){var fs=el('fieldset');fs.appendChild(el('legend',null,g[0]));g[1].forEach(function(q){k++;var d=el('div','q');d.appendChild(el('p',null,k+'. '+q[1]));d.appendChild(lk('e_'+q[0]));if(k===1)d.appendChild(scaleLegend());fs.appendChild(d)});eq.appendChild(fs)});
+var EQ=[['Claridad',[['DIA-01','Sé qué se espera de mí.']]],['Identidad',[['IDE-01','Conozco la visión de la empresa y los objetivos que hemos logrado.']]],['Comunicación',[['COM-01','Puedo platicar con mis líderes de los problemas del trabajo con confianza.']]],['Colaboración',[['COL-01','Mis líderes conocen mis metas personales.']]],['Sostenibilidad',[['SOS-01','Me siento cómodo en mi trabajo y me tratan bien.']]]];
+var eq=$('#e-qs'),k=0;EQ.forEach(function(g){var fs=el('div');g[1].forEach(function(q){k++;var d=el('div','q');d.appendChild(el('p',null,k+'. '+q[1]));d.appendChild(lk('e_'+q[0]));if(k===1)d.appendChild(scaleLegend());fs.appendChild(d)});eq.appendChild(fs)});
 $('#f-emp').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#e-msg');var miss=0;EQ.forEach(function(g){g[1].forEach(function(q){if(!f.querySelector('input[name="e_'+q[0]+'"]:checked'))miss++})});
  if(!f.empresa_codigo.value.trim()){m.textContent='Escribe el código de tu empresa.';return}
  if(miss){m.textContent='Faltan '+miss+' preguntas por contestar.';return}var b=f.querySelector('button[type=submit]');b.disabled=true;m.textContent='Enviando…';send(f).then(function(){m.textContent='Gracias. Tus respuestas quedaron guardadas de forma anónima.';f.reset()},function(){m.textContent='No se pudieron enviar. Revisa tu conexión e inténtalo de nuevo.'}).then(function(){b.disabled=false})});
