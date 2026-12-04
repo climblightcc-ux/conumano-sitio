@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · Conumano</title>
+<link rel="icon" type="image/png" href="/isotipo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Jost:wght@400;500&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--fg:#0E1213;--muted:#5C6668;--line:#E3E7E8;--soft:#F4F7F7;--brand:#30AAB2;--accent:#16808A;--accent-soft:#E6F4F5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--fg);font:15px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2{font-family:Jost,sans-serif;font-weight:500;margin:0}
+header{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+header img{width:30px;height:30px}
+header .sp{flex:1}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+button,.btn{font:500 14px 'DM Sans';border-radius:999px;padding:8px 16px;border:1px solid var(--line);background:#fff;color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block}
+button.go{background:var(--fg);color:#fff;border-color:var(--fg)}
+input,select{font:15px 'DM Sans';padding:9px 12px;border:1px solid var(--line);border-radius:10px}
+.login{max-width:380px;margin:60px auto;display:flex;flex-direction:column;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.kpi{background:var(--soft);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-family:Jost;font-weight:500;font-size:30px}
+.kpi span{font-size:13px;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 12px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:500;border-top:0;background:var(--soft)}
+td.e{white-space:normal;min-width:170px}
+.small{font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.pill i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.prog{width:70px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
+.prog i{display:block;height:100%;background:var(--brand)}
+.msg{color:var(--accent);font-size:14px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="/isotipo.png" alt="Conumano"><h2 style="font-size:18px">Panel de diagnósticos</h2><span class="sp"></span><button id="out" hidden>Salir</button></header>
+<main>
+  <section id="login" class="login" hidden>
+    <h1>Entrar</h1>
+    <p class="small">Escribe tu correo de Conumano. Te llegará un enlace para entrar.</p>
+    <input id="mail" type="email" placeholder="tu@correo.com" autocomplete="email">
+    <button class="go" id="send">Enviarme el enlace</button>
+    <p class="msg" id="lmsg"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+      <input id="q" placeholder="Buscar empresa" style="flex:1;min-width:200px">
+      <button id="reload">Actualizar</button>
+      <span class="msg" id="amsg"></span>
+    </div>
+    <div class="tbl"><table id="tb"></table></div>
+    <p class="small" style="margin-top:12px">El enlace del cliente muestra solo los totales y se actualiza solo. Los resultados aparecen cuando hay 10 colaboradores o más.</p>
+  </section>
+
+  <section id="noadmin" class="login" hidden><h1>Sin acceso</h1><p class="small">Este correo no está autorizado como administrador de Conumano.</p></section>
+</main>
+<script>
+(function(){
+var sb=supabase.createClient('https://aytraxslwigggxfvbqmd.supabase.co','sb_publishable_Mut8YMOYcLzcTCILXJHIfw_P6Z-O54D');
+var ETAPAS=[['diagnostico','Diagnóstico'],['resultado_enviado','Resultado enviado'],['cultura','Cultura de trabajo'],['membresia','Membresía'],['perdido','Perdido']];
+var rows=[];
+function $(i){return document.getElementById(i)}
+function show(id){['login','app','noadmin'].forEach(function(k){$(k).hidden=k!==id});$('out').hidden=id==='login'}
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+function color(s){return s==='Saludable'?'#2E9E5B':s==='Vulnerable'?'#E0A800':s==='En riesgo'?'#D64545':'#C9D1D3'}
+function pill(p,s){return p==null?'<span class="small">—</span>':'<span class="pill"><i style="background:'+color(s)+'"></i>'+p+'%</span> <span class="small">'+esc(s)+'</span>'}
+function link(t){return location.origin+'/resultado?r='+t}
+function render(){
+ var q=$('q').value.trim().toLowerCase(),list=rows.filter(function(r){return !q||(r.nombre||'').toLowerCase().indexOf(q)>=0||(r.contacto||'').toLowerCase().indexOf(q)>=0});
+ var listos=rows.filter(function(r){return r.resultado_listo}).length,colab=rows.reduce(function(a,r){return a+r.n_colaboradores},0),clientes=rows.filter(function(r){return r.etapa==='cultura'||r.etapa==='membresia'}).length;
+ $('kpis').innerHTML=[[rows.length,'Empresas registradas'],[listos,'Con resultado listo'],[colab,'Colaboradores que respondieron'],[clientes,'En cultura o membresía']].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
+ var h='<tr><th>Empresa</th><th>Contacto</th><th>Líderes</th><th>Colaboradores</th><th>Líderes</th><th>Equipo</th><th>Capa más baja</th><th>Cierra</th><th>Etapa</th><th>Enlace del cliente</th></tr>';
+ list.forEach(function(r){var n=r.n_colaboradores,wa=(r.whatsapp||'').replace(/\D/g,'');
+  h+='<tr><td class="e"><b>'+esc(r.nombre)+'</b><div class="small">'+esc(r.codigo)+(r.ciudad?' · '+esc(r.ciudad):'')+(r.empleados?' · '+r.empleados+' empleados':'')+'</div></td>'+
+  '<td>'+esc(r.contacto)+'<div class="small">'+(wa?'<a href="https://wa.me/'+(wa.length===10?'52'+wa:wa)+'" target="_blank" rel="noopener">'+esc(r.whatsapp)+'</a>':'')+'</div></td>'+
+  '<td>'+r.n_lideres+'</td><td>'+n+(r.empleados?' / '+r.empleados:'')+'<span class="prog"><i style="width:'+Math.min(100,n*10)+'%"></i></span></td>'+
+  '<td>'+pill(r.pct_lideres,r.salud_lideres)+'</td><td>'+(r.resultado_listo?pill(r.pct_equipo,r.salud_equipo):'<span class="small">Faltan '+Math.max(0,10-n)+'</span>')+'</td>'+
+  '<td>'+(r.resultado_listo?esc(r.capa_mas_baja_equipo):'<span class="small">—</span>')+'</td><td>'+esc(r.encuesta_cierra)+'</td>'+
+  '<td><select data-id="'+r.id+'">'+ETAPAS.map(function(e){return '<option value="'+e[0]+'"'+(e[0]===r.etapa?' selected':'')+'>'+e[1]+'</option>'}).join('')+'</select></td>'+
+  '<td><button data-copy="'+esc(r.token_reporte)+'">Copiar</button> <a class="btn" href="'+link(r.token_reporte)+'" target="_blank" rel="noopener">Abrir</a></td></tr>'});
+ if(!list.length)h+='<tr><td colspan="10" class="small">Todavía no hay empresas.</td></tr>';
+ $('tb').innerHTML=h;
+}
+function load(){$('amsg').textContent='Cargando…';
+ sb.from('resultados').select('*').order('creado',{ascending:false}).then(function(res){
+  if(res.error){$('amsg').textContent='No se pudo cargar: '+res.error.message;return}
+  rows=res.data||[];$('amsg').textContent='';render();
+ })}
+function start(){
+ sb.auth.getSession().then(function(s){
+  if(!s.data.session){show('login');return}
+  sb.rpc('es_admin').then(function(r){if(r.data===true){show('app');load()}else show('noadmin')})
+ })}
+$('send').onclick=function(){var m=$('mail').value.trim();if(!m)return;$('lmsg').textContent='Enviando…';
+ sb.auth.signInWithOtp({email:m,options:{emailRedirectTo:location.origin+'/panel'}}).then(function(r){$('lmsg').textContent=r.error?'Error: '+r.error.message:'Listo. Revisa tu correo y abre el enlace.'})};
+$('out').onclick=function(){sb.auth.signOut().then(function(){show('login')})};
+$('reload').onclick=load;$('q').oninput=render;
+$('tb').addEventListener('click',function(e){var t=e.target.getAttribute('data-copy');if(!t)return;
+ var u=link(t);try{navigator.clipboard.writeText(u).then(function(){$('amsg').textContent='Enlace copiado.'},function(){$('amsg').textContent=u})}catch(x){$('amsg').textContent=u}});
+$('tb').addEventListener('change',function(e){var id=e.target.getAttribute('data-id');if(!id)return;
+ sb.from('empresas').update({etapa:e.target.value}).eq('id',id).then(function(r){$('amsg').textContent=r.error?'No se guardó: '+r.error.message:'Etapa guardada.'})});
+sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_IN')start()});
+start();
+})();
+</script>
+</body>
+</html>

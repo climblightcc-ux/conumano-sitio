@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resultado · Conumano</title>
+<link rel="icon" type="image/png" href="/isotipo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--fg:#0E1213;--muted:#5C6668;--line:#E3E7E8;--soft:#F4F7F7;--brand:#30AAB2;--accent:#16808A;--accent-soft:#E6F4F5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--fg);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2{font-family:Jost,sans-serif;font-weight:500;line-height:1.2;margin:0}
+header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+header img{width:32px;height:32px}
+main{max-width:720px;margin:0 auto;padding:36px 24px 60px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;margin-top:6px}
+.sub{color:var(--muted);margin:6px 0 0}
+.rings{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:34px 0 10px}
+.ring{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ring b{font-family:Jost;font-weight:500;font-size:22px}
+.ring span{font-size:14px;color:var(--muted)}
+.ring svg text{font-family:Jost,sans-serif}
+.count{font-size:14px;color:var(--muted);margin:8px 0 0}
+.tip{background:var(--accent-soft);border-radius:14px;padding:16px 20px;margin:28px auto 0;max-width:520px;text-align:left}
+.wait{border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:30px}
+.prog{height:14px;background:var(--soft);border-radius:7px;overflow:hidden;margin:18px 0 10px}
+.prog i{display:block;height:100%;background:var(--brand);transition:width .6s}
+.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:26px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:0 24px 30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="/isotipo.png" alt="Conumano"></header>
+<main>
+  <span class="eyebrow">Diagnóstico para tu empresa</span>
+  <h1 id="emp">Cargando…</h1>
+  <p class="sub">Salud de la cultura de trabajo</p>
+
+  <section id="ok" hidden>
+    <div class="rings" id="rings"></div>
+    <p class="count" id="count"></p>
+    <div class="tip" id="tip"></div>
+    <div class="legend"><span><i style="background:#2E9E5B"></i>Saludable 75% o más</span><span><i style="background:#E0A800"></i>Vulnerable 50 a 74%</span><span><i style="background:#D64545"></i>En riesgo menos de 50%</span></div>
+  </section>
+
+  <section id="wait" class="wait" hidden>
+    <h2>Tu equipo está contestando</h2>
+    <div class="prog"><i id="bar" style="width:0"></i></div>
+    <p id="faltan"></p>
+    <p class="sub" id="cierra"></p>
+  </section>
+
+  <section id="err" class="wait" hidden><h2>No encontramos este resultado</h2><p class="sub">Revisa que el enlace esté completo o escríbenos.</p></section>
+</main>
+<footer id="upd"></footer>
+<script>
+(function(){
+var SB='https://aytraxslwigggxfvbqmd.supabase.co',SBK='sb_publishable_Mut8YMOYcLzcTCILXJHIfw_P6Z-O54D',MIN=10;
+var TIP={'Claridad':'Un pequeño consejo: que cada persona sepa cuál es su meta de esta semana.','Identidad':'Un pequeño consejo: cuenta a tu equipo un logro reciente de la empresa.','Comunicación':'Un pequeño consejo: pregunta a tu equipo qué problema no te han contado, y agradece la respuesta.','Colaboración':'Un pequeño consejo: pregunta a una persona de tu equipo cuál es su meta personal.','Sostenibilidad':'Un pequeño consejo: organiza un momento sencillo para convivir con tu equipo este mes.'};
+var token=new URLSearchParams(location.search).get('r');
+function $(i){return document.getElementById(i)}
+function salud(p){return p>=75?['Saludable','#2E9E5B']:p>=50?['Vulnerable','#E0A800']:['En riesgo','#D64545']}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function ring(p,who){var s=salud(p),r=56,c=2*Math.PI*r,o=c*(1-p/100);
+ return '<div class="ring"><svg viewBox="0 0 140 140" width="170" height="170" role="img" aria-label="'+who+': '+p+'%, '+s[0]+'"><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#EEF1F1" stroke-width="13"/><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+s[1]+'" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 70 70)"/><text x="70" y="79" text-anchor="middle" font-size="32" fill="#0E1213">'+p+'%</text></svg><b style="color:'+s[1]+'">'+s[0]+'</b><span>'+who+'</span></div>'}
+function fecha(d){return new Date(d+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}
+function load(){
+ if(!token){show('err');$('emp').textContent='Resultado';return}
+ fetch(SB+'/rest/v1/rpc/resultado_cliente',{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})})
+ .then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.empresa){show('err');$('emp').textContent='Resultado';return}
+  $('emp').textContent=d.empresa;
+  if(d.listo){
+   $('rings').innerHTML=ring(d.pct_lideres,d.lideres>1?'Lo que ven los líderes':'Lo que ves tú')+ring(d.pct_equipo,'Lo que vive tu equipo');
+   $('count').textContent=d.colaboradores+(d.empleados?' de '+d.empleados:'')+' colaboradores respondieron'+(d.lideres>1?' · '+d.lideres+' líderes':'');
+   $('tip').textContent=TIP[d.capa]||'';show('ok');
+  }else{
+   var n=d.colaboradores;$('bar').style.width=Math.min(100,n/MIN*100)+'%';
+   $('faltan').innerHTML='<b>'+n+' de '+MIN+' respuestas mínimas.</b> '+(MIN-n>0?'Faltan '+(MIN-n)+'.':'');
+   $('cierra').textContent='La encuesta cierra el '+fecha(d.cierra)+'.';show('wait');
+  }
+  $('upd').textContent='Se actualiza solo · '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+ }).catch(function(){$('upd').textContent='Sin conexión. Reintentando…'});
+}
+function show(id){['ok','wait','err'].forEach(function(k){$(k).hidden=k!==id})}
+load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
