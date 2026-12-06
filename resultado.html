@@ -9,12 +9,12 @@
 <meta property="og:image" content="https://conumano.netlify.app/isotipo.png">
 <title>Resultado · Conumano</title>
 <link rel="icon" type="image/png" href="/isotipo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 :root{--fg:#0E1213;--muted:#5C6668;--line:#E3E7E8;--soft:#F4F7F7;--brand:#30AAB2;--accent:#16808A;--accent-soft:#E6F4F5}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--fg);font:16px/1.55 'DM Sans',system-ui,sans-serif}
-h1,h2{font-family:Jost,sans-serif;font-weight:500;line-height:1.2;margin:0}
+h1,h2{font-family:Manrope,sans-serif;font-weight:700;line-height:1.2;margin:0}
 header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
 header img{width:32px;height:32px}
 main{max-width:720px;margin:0 auto;padding:36px 24px 60px;text-align:center}
@@ -23,9 +23,9 @@ h1{font-size:30px;margin-top:6px}
 .sub{color:var(--muted);margin:6px 0 0}
 .rings{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:34px 0 10px}
 .ring{display:flex;flex-direction:column;align-items:center;gap:4px}
-.ring b{font-family:Jost;font-weight:500;font-size:22px}
+.ring b{font-family:Manrope,sans-serif;font-weight:700;font-size:22px}
 .ring span{font-size:14px;color:var(--muted)}
-.ring svg text{font-family:Jost,sans-serif}
+.ring svg text{font-family:Manrope,sans-serif}
 .count{font-size:14px;color:var(--muted);margin:8px 0 0}
 .tip{background:var(--accent-soft);border-radius:14px;padding:16px 20px;margin:28px auto 0;max-width:520px;text-align:left}
 .wait{border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:30px}
@@ -36,6 +36,14 @@ h1{font-size:30px;margin-top:6px}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:0 24px 30px}
 @media(max-width:600px){.rings{gap:14px;margin-top:26px}.ring svg{width:140px;height:140px}.ring b{font-size:18px}.ring span{font-size:13px}h1{font-size:26px}}
 [hidden]{display:none!important}
+.rings.anim .fg{animation:fill 1.4s cubic-bezier(.2,.7,.2,1) both}
+.rings.anim .ring:nth-child(2) .fg{animation-delay:.8s}
+.rings.anim .ring b,.rings.anim svg text{animation:fade .5s ease both;animation-delay:1.3s}
+.rings.anim .ring:nth-child(2) b,.rings.anim .ring:nth-child(2) svg text{animation-delay:2.1s}
+.tip.anim{animation:fade .6s ease both;animation-delay:2.6s}
+@keyframes fill{from{stroke-dashoffset:351.9}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rings.anim *,.tip.anim{animation:none!important}}
 </style>
 </head>
 <body>
@@ -71,8 +79,9 @@ function $(i){return document.getElementById(i)}
 function salud(p){return p>=75?['Saludable','#2E9E5B']:p>=50?['Vulnerable','#E0A800']:['En riesgo','#D64545']}
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function ring(p,who){var s=salud(p),r=56,c=2*Math.PI*r,o=c*(1-p/100);
- return '<div class="ring"><svg viewBox="0 0 140 140" width="170" height="170" role="img" aria-label="'+who+': '+p+'%, '+s[0]+'"><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#EEF1F1" stroke-width="13"/><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+s[1]+'" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 70 70)"/><text x="70" y="79" text-anchor="middle" font-size="32" fill="#0E1213">'+p+'%</text></svg><b style="color:'+s[1]+'">'+s[0]+'</b><span>'+who+'</span></div>'}
+ return '<div class="ring"><svg viewBox="0 0 140 140" width="170" height="170" role="img" aria-label="'+who+': '+p+'%, '+s[0]+'"><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#EEF1F1" stroke-width="13"/><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+s[1]+'" stroke-width="13" stroke-linecap="round" class="fg" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 70 70)"/><text x="70" y="79" text-anchor="middle" font-size="32" fill="#0E1213">'+p+'%</text></svg><b style="color:'+s[1]+'">'+s[0]+'</b><span>'+who+'</span></div>'}
 function fecha(d){return new Date(d+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}
+var ANIM=0;
 function load(){
  if(!token){show('err');$('emp').textContent='Resultado';return}
  fetch(SB+'/rest/v1/rpc/resultado_cliente',{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})})
@@ -82,7 +91,7 @@ function load(){
   if(d.listo){
    $('rings').innerHTML=ring(d.pct_lideres,d.lideres>1?'Lo que ven los líderes':'Lo que ves tú')+ring(d.pct_equipo,'Lo que vive tu equipo');
    $('count').textContent=d.colaboradores+(d.empleados?' de '+d.empleados:'')+' colaboradores respondieron'+(d.lideres>1?' · '+d.lideres+' líderes':'');
-   $('tip').textContent=TIP[d.capa]||'';show('ok');
+   $('tip').textContent=TIP[d.capa]||'';if(!ANIM){ANIM=1;$('rings').classList.add('anim');$('tip').classList.add('anim')}else{$('rings').classList.remove('anim');$('tip').classList.remove('anim')}show('ok');
   }else{
    var n=d.colaboradores;$('bar').style.width=Math.min(100,n/MIN*100)+'%';
    $('faltan').innerHTML='<b>'+n+' de '+MIN+' respuestas mínimas.</b> '+(MIN-n>0?'Faltan '+(MIN-n)+'.':'');
