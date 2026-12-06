@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/encuesta"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/lideres"
+  to = "/index.html"
+  status = 200
