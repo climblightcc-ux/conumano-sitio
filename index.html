@@ -127,26 +127,26 @@ footer img{height:26px;width:auto}
 .wz-bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
 .wz-bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:9px;transition:width .4s ease}
 .wz-n{font-size:.8rem;color:var(--muted);min-width:68px;text-align:right}
-.wz-s{display:none;flex-direction:column;gap:14px;min-height:min(560px,calc(100svh - 220px));padding-bottom:12px}
+.wz-s{display:none;flex-direction:column;gap:22px;min-height:min(560px,calc(100svh - 220px));padding-bottom:12px}
 .wz-s.on{display:flex;animation:wzIn .35s ease both}
 .wz-s.on.bk{animation-name:wzInB}
 @keyframes wzIn{from{opacity:0;transform:translateX(28px)}}
 @keyframes wzInB{from{opacity:0;transform:translateX(-28px)}}
 @media (prefers-reduced-motion:reduce){.wz-s.on{animation:none}}
-.wz-k{font-family:'Manrope',sans-serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-.wz-s h2{font-size:clamp(1.7rem,5.5vw,2.5rem);font-weight:700;letter-spacing:-.02em}
-.wz-lead{font-size:1.08rem;color:#3c4547}
-.wz-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-.wz-list div{display:flex;align-items:center;gap:14px;font-size:1.02rem}
+.wz-k{font-family:'Manrope',sans-serif;font-size:.78rem;letter-spacing:.14em;margin-bottom:-8px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.wz-s h2{font-size:clamp(1.6rem,5.2vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;max-width:22ch}
+.wz-lead{font-size:1.05rem;line-height:1.7;color:#4a5355;max-width:38ch}
+.wz-list{display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.wz-list div{display:flex;align-items:center;gap:16px;font-size:1rem;line-height:1.5}
 .wz-list span{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:'Manrope',sans-serif;font-weight:700;flex:none}
 .wz-grow{flex:1 0 8px}
 .wz-btn{width:100%;justify-content:center;height:56px;border-radius:14px!important;font-size:1.05rem!important}
 .wz-btn.ghost{background:#fff;color:var(--fg);box-shadow:inset 0 0 0 1.5px #CFD6D7}
-.wz-btn.ghost+.wz-btn,.wz-btn+.wz-btn{margin-top:-4px}
-.wz-note{font-size:.88rem;color:var(--muted);text-align:center}
+.wz-btn.ghost+.wz-btn,.wz-btn+.wz-btn{margin-top:-10px}
+.wz-note{font-size:.88rem;line-height:1.6;color:var(--muted);text-align:center;max-width:none;margin-top:-8px}
 .wz-note.wz-sec{text-align:left}
-.wz-links{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.9rem;max-width:none}
-.wz-q{font-family:'Manrope',sans-serif;font-size:clamp(1.4rem,4.6vw,1.9rem);line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:4px 0 14px}
+.wz-links{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:4px;font-size:.9rem;max-width:none}
+.wz-q{font-family:'Manrope',sans-serif;font-size:clamp(1.35rem,4.4vw,1.8rem);line-height:1.4;font-weight:600;letter-spacing:-.01em;margin:0 0 10px;max-width:26ch}
 .wz-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .wz-opts label{position:relative;height:64px;border:1.5px solid var(--line);border-radius:14px;display:grid;place-items:center;font-family:'Manrope',sans-serif;font-size:1.4rem;font-weight:700;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .wz-opts label:hover{border-color:var(--brand)}
@@ -155,13 +155,20 @@ footer img{height:26px;width:auto}
 .wz-opts label:has(input:focus-visible){outline:2px solid var(--fg);outline-offset:2px}
 .wz-scale{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
 .wz-f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.wz-grp{display:flex;flex-direction:column;gap:14px}
+.wz-grp{display:flex;flex-direction:column;gap:18px}
+.wz-f2{row-gap:18px}
+.wz-s label.f{gap:8px}
 .wz-s label.f input{height:50px;border-radius:12px;font-size:1rem}
 .wz-s label.f input[type=file]{height:auto;padding:10px}
 .wz-pills{display:flex;flex-wrap:wrap;gap:8px}
 .wz-pills span{font-size:.82rem;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:99px;font-weight:500}
 .wz-code-l{font-size:.98rem}
-.wz-share{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.wz-share{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.wz-share blockquote{line-height:1.65;padding:16px 18px;white-space:pre-line;overflow-wrap:anywhere}
+.wz-codebox{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:14px;padding:18px 20px;max-width:420px}
+.wz-codebox .code{align-self:flex-start;font-size:1.3rem;background:#fff}
+.wz-close{font-weight:700;font-size:1.05rem;padding:14px 18px;border-radius:12px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.wz-end{justify-content:flex-start}
 .wz-share .qrbox img{width:160px;height:160px}
 .wz-linkbox{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:14px 16px;font-size:.92rem;max-width:none}
 .wz-ok{width:76px;height:76px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:2.2rem;font-weight:700;margin-top:18px}
@@ -272,7 +279,7 @@ footer img{height:26px;width:auto}
 
    <div class="wz-s" id="L-data">
     <span class="wz-k" id="ld-k">Último paso</span>
-    <h2 id="ld-h">¿A dónde te enviamos tu resultado?</h2>
+    <h2 id="ld-h">Regístrate y recibe un diagnóstico de la cultura de trabajo.</h2>
     <p class="wz-lead" id="ld-x" hidden></p>
     <div class="wz-f2">
      <label class="f">Tu nombre<input name="nombre" required autocomplete="name"></label>
@@ -300,7 +307,7 @@ footer img{height:26px;width:auto}
    <span class="wz-k" id="sh-k">Listo</span>
    <h2>Ahora comparte con tu equipo.</h2>
    <div class="wz-pills"><span>Anónimo</span><span>Mínimo 10 personas</span><span id="sh-cierre">Cierra en 7 días</span></div>
-   <p class="wz-code-l">Código de tu empresa: <span class="code" id="res-code"></span></p>
+   <span id="res-code" hidden></span>
    <div class="wz-share">
     <div class="qrbox" id="qr-img"></div>
     <blockquote id="qr-msg"></blockquote>
@@ -323,9 +330,10 @@ footer img{height:26px;width:auto}
 
   <div class="wz-s" id="S-done">
    <div class="wz-ok" aria-hidden="true">✓</div>
-   <h2>¡Todo listo!</h2>
-   <p class="wz-lead">Cuando contesten 10 colaboradores te enviamos tu resultado por WhatsApp.</p>
-   <p class="wz-code-l">Guarda tu código: <span class="code" id="dn-code"></span></p>
+   <span class="wz-k">Registro terminado</span>
+   <h2>Tu parte está lista.</h2>
+   <p class="wz-lead">Ahora solo falta que contesten tus colaboradores. Cuando sean 10, te enviamos tu resultado por WhatsApp.</p>
+   <div class="wz-codebox"><span class="small">Código de tu empresa</span><span class="code" id="dn-code"></span><span class="small">Guárdalo. Solo sirve para volver a ver tu QR si pierdes el enlace.</span></div>
    <p class="small" id="res-save" role="status"></p>
    <div class="wz-grow"></div>
    <button type="button" class="wz-btn ghost" data-jump="S-share">Ver de nuevo mi QR</button>
@@ -369,13 +377,16 @@ footer img{height:26px;width:auto}
    </div>
   </form>
 
-  <div class="wz-s" id="T-done">
+  <div class="wz-s wz-end" id="T-done">
    <div class="wz-ok" aria-hidden="true">✓</div>
-   <h2>¡Gracias!</h2>
-   <p class="wz-lead" id="td-p">Tu respuesta ya se sumó, de forma anónima, al diagnóstico de tu empresa.</p>
+   <span class="wz-k">Encuesta terminada</span>
+   <h2>¡Gracias! Aquí termina la encuesta.</h2>
+   <p class="wz-lead" id="td-p">Tus respuestas se enviaron de forma anónima.</p>
+   <p class="wz-close">Ya puedes cerrar esta página.</p>
   </div>
 
-  <div class="wz-s" id="E-closed">
+  <div class="wz-s wz-end" id="E-closed">
+   <span class="wz-k">Encuesta cerrada</span>
    <h2>Esta encuesta ya cerró.</h2>
    <p class="wz-lead">Gracias por tu interés. El plazo para contestar terminó.</p>
   </div>
@@ -459,7 +470,7 @@ function show(i,dir){POS=i;var id=FLOW[i];
  document.querySelectorAll('#wz .wz-s').forEach(function(s){s.classList.remove('on','bk')});
  var s=document.getElementById(id);s.classList.add('on');if(dir<0)s.classList.add('bk');
  var n=FLOW.length,single=n<2;$('#wz-fill').style.width=(single?100:((i+1)/n*100))+'%';
- $('#wz-n').textContent=single?'':'Paso '+(i+1)+' de '+n;
+ var fin=id==='T-done'||id==='S-done';$('#wz-n').textContent=single?'':(fin?'Terminado':'Paso '+(i+1)+' de '+n);
  var nb=i===0||NOBACK[id]||(REG&&id==='S-share'&&FLOW[i-1]==='L-data');$('#wz-back').classList.toggle('on',!nb);
  var y=$('#wz').getBoundingClientRect().top+scrollY-90;if(scrollY>y)window.scrollTo(0,Math.max(0,y));
  if(dir!==0){var f=s.querySelector('input:checked')||null;if(!f){var t=s.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio])');if(t&&matchMedia('(min-width:761px)').matches)setTimeout(function(){t.focus()},60)}}}
@@ -499,7 +510,7 @@ function buildShare(code){
  $('#qr-link').textContent=url;$('#res-code').textContent=code;$('#dn-code').textContent=code;
  var fecha=cierre.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
  $('#sh-cierre').textContent='Cierra el '+cierre.toLocaleDateString('es-MX',{day:'numeric',month:'long'});
- $('#qr-msg').textContent='Queremos que este sea un mejor lugar para trabajar. Contesta 5 preguntas desde tu celular (2 minutos): escanea el QR o entra a '+url+'. Todas las respuestas son anónimas: no pide tu nombre y nadie de la empresa ve respuestas individuales. Tienes hasta el '+fecha+' para contestar. Gracias por tu honestidad.';
+ $('#qr-msg').textContent='Queremos que este sea un mejor lugar para trabajar. Contesta 5 preguntas desde tu celular antes del '+fecha+'.\n\n'+url+'\n\nTodas las respuestas son anónimas.';
  $('#res-lid').textContent=location.origin+'/lideres?empresa='+encodeURIComponent(code)}
 function copy(txt,btn,ok){var o=btn.textContent;function done(){btn.textContent=ok;setTimeout(function(){btn.textContent=o},1600)}
  try{navigator.clipboard.writeText(txt).then(done,function(){prompt('Copia el texto:',txt)})}catch(x){prompt('Copia el texto:',txt)}}
@@ -522,7 +533,7 @@ if(LIDER){$('#r-empfs').hidden=true;$('#r-empfs').querySelectorAll('[required]')
  ['correo','whatsapp'].forEach(function(n){$('#f-reg [name="'+n+'"]').removeAttribute('required')});$('#lb-wa').textContent='WhatsApp (opcional)';$('#lb-co').textContent='Correo (opcional)';
  var L0=$('#L-hi');L0.querySelector('.wz-k').textContent='Diagnóstico · '+LIDER.replace(/[^A-Z0-9-]/g,'');L0.querySelector('h2').textContent='Te invitaron a contestar como líder.';
  L0.querySelector('.wz-list').innerHTML='<div><span>1</span>Contestas 5 preguntas</div><div><span>2</span>Tus respuestas se promedian con las de los demás líderes</div>';L0.querySelector('.wz-note').hidden=true;L0.querySelector('.wz-links').hidden=true;
- $('#ld-h').textContent='¿Quién contestó?';$('#ld-priv').hidden=false;$('#ld-btn').textContent='Enviar mis respuestas';$('#td-p').textContent='Tus respuestas se suman al resultado de los líderes de tu empresa.'}
+ $('#ld-h').textContent='¿Quién contestó?';$('#ld-priv').hidden=false;$('#ld-btn').textContent='Enviar mis respuestas';$('#td-p').textContent='Tus respuestas se enviaron y se suman al resultado de los líderes de tu empresa.'}
 /* inicio según el enlace */
 function boot(){var P,c=null,ci=null;try{P=new URLSearchParams(location.search);c=LIDER?null:P.get('empresa');ci=P.get('cierre')}catch(x){}
  if(LIDER){start('extra');location.hash='#diagnostico';return}
