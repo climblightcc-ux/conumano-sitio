@@ -118,6 +118,41 @@ footer img{height:26px;width:auto}
  nav a{padding:8px 14px;font-size:.9rem}
  .view{padding-top:32px;gap:44px}
 }
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 26px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ptab{background:var(--soft)!important;color:var(--fg)!important;border:0;border-radius:999px!important;padding:10px 18px!important;font-weight:600!important;font-size:.95rem!important}
+.ptab[aria-selected="true"]{background:var(--fg)!important;color:#fff!important}
+.ac-h{font-family:'Manrope',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.01em;margin:0 0 16px}
+.small-lead{font-size:1rem;margin-bottom:18px}
+.course{border:1.5px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px 34px;margin-bottom:14px}
+.course-main{display:flex;flex-direction:column;gap:12px}
+.course .ac-k{font-family:'Manrope',sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.course-main p{color:#4a5355;line-height:1.7;margin:0;max-width:none}
+.course-t{font-family:'Manrope',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.course-topics{font-size:.95rem}
+.course-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;align-self:center}
+.course-list li{position:relative;padding-left:28px;line-height:1.6;color:#3c4547}
+.course-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+.course-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.price{font-size:1rem;color:var(--muted)}
+.price b{font-family:'Manrope',sans-serif;font-size:1.8rem;color:var(--fg);font-weight:700;margin-right:4px}
+.price span{display:block;font-size:.9rem}
+.course-btns{display:flex;gap:10px;flex-wrap:wrap}
+.embed-wrap{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin:18px 0 30px}
+.embed{display:block;width:100%;height:640px;border:0}
+@media(max-width:760px){.course{grid-template-columns:1fr;padding:22px}.course-btns,.course-btns .btn{width:100%;justify-content:center}.embed-wrap{border-radius:16px}}
+.ac-skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ac-skills span{font-size:.88rem;font-weight:500;background:var(--accent-soft);color:var(--accent);padding:7px 13px;border-radius:99px}
+.ac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0 40px}
+.ac-card{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:18px;padding:24px 22px;text-decoration:none;color:var(--fg);transition:border-color .15s,transform .15s}
+.ac-card:hover{border-color:var(--brand);transform:translateY(-2px)}
+.ac-card b{font-family:'Manrope',sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.ac-card span{color:var(--muted);font-size:.95rem;line-height:1.6}
+.ac-card .ac-k{font-family:'Manrope',sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.ac-card .ac-go{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600}
+@media(max-width:760px){.ac-grid{grid-template-columns:1fr}}
+.tal-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0}
+.tal-cta div{display:flex;flex-direction:column;gap:4px;max-width:46ch}
+.tal-cta span{color:var(--muted);font-size:.95rem;line-height:1.6}
 /* diagnóstico guiado */
 .wz{max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column}
 #v-diagnostico{padding-top:24px}
@@ -193,6 +228,7 @@ footer img{height:26px;width:auto}
     <a href="#conumano" data-v="conumano">Conumano</a>
     <a href="#diagnostico" data-v="diagnostico">Diagnóstico para empresas</a>
     <a href="#afiliadas" data-v="afiliadas">Empresas afiliadas</a>
+    <a href="#academia" data-v="academia">Academia</a>
   </nav>
 </header>
 
@@ -393,6 +429,49 @@ footer img{height:26px;width:auto}
  </div>
 </div>
 
+<!-- ACADEMIA -->
+<div class="view" id="v-academia" hidden>
+  <section class="part">
+    <span class="eyebrow">Academia Conumano</span>
+    <h2>Las habilidades que la escuela no puede enseñar, en la Academia Conumano las aprenderemos juntos.</h2>
+    <p class="lead">Desarrolla las aptitudes y habilidades blandas para tener mejores oportunidades laborales.</p>
+  </section>
+  <div class="ptabs" role="tablist" aria-label="Academia">
+    <button role="tab" class="ptab" data-pt="ac-cursos" aria-selected="true">Cursos</button>
+    <button role="tab" class="ptab" data-pt="ac-mentores" aria-selected="false">Mentores</button>
+  </div>
+
+  <div class="ppanel" id="ac-cursos" role="tabpanel">
+    <h3 class="ac-h">Conoce nuestros cursos</h3>
+    <article class="course">
+      <div class="course-main">
+        <span class="ac-k">Cuatrimestre intensivo · 4 meses</span>
+        <b class="course-t">Habilidades blandas para líderes</b>
+        <p>6 temas, uno cada 2 semanas, y un mes de proyecto final. Cada tema sigue la misma escalera: primero trabajas contigo, luego con un compañero, después en equipo y al final usas lo aprendido para ayudar a otros.</p>
+        <p class="course-topics"><b>Temas:</b> curiosidad, disciplina, comunicación, inteligencia emocional, creatividad y liderazgo.</p>
+      </div>
+      <ul class="course-list">
+        <li>2 clases a la semana y 1 de fin de semana con asesoría y casos reales.</li>
+        <li>Grupos pequeños con un mentor con experiencia real.</li>
+        <li>Tu gafete de talento, visible para las empresas aliadas.</li>
+        <li>Beca del 50 % con promedio de 9.0 o más.</li>
+      </ul>
+      <div class="course-foot">
+        <div class="price"><b>$1,249</b> al mes<span>o $1,119 al mes pagando los 4 meses</span></div>
+        <div class="course-btns"><button class="btn blue" id="ac-ins">Inscribirme y crear mi gafete</button><a class="btn alt" id="ac-mine" href="/gafete" hidden>Ver mi gafete</a></div>
+      </div>
+    </article>
+    <p class="small">Muy pronto, más cursos creados por nuestros mentores.</p>
+    <div class="embed-wrap" id="ac-reg-wrap" hidden><iframe class="embed" id="ac-reg" title="Inscripción a Academia Conumano" loading="lazy"></iframe></div>
+  </div>
+
+  <div class="ppanel" id="ac-mentores" role="tabpanel" hidden>
+    <h3 class="ac-h">Espacio para mentores</h3>
+    <p class="lead small-lead">Entra con tu correo para ver tus grupos y calificar cada tema. Si aún no eres mentor de la Academia, Conumano te da de alta.</p>
+    <div class="embed-wrap"><iframe class="embed" id="ac-men" title="Mentores de Academia Conumano" loading="lazy"></iframe></div>
+  </div>
+</div>
+
 <!-- AFILIADAS -->
 <div class="view" id="v-afiliadas" hidden>
   <section class="part">
@@ -400,27 +479,20 @@ footer img{height:26px;width:auto}
     <h2>Empresas que construyen cultura con Conumano</h2>
     <p class="lead">Son las empresas que hicieron su diagnóstico con nosotros y abren sus puertas a los alumnos de la escuela de líderes.</p>
   </section>
+  <div class="ptabs" role="tablist" aria-label="Empresas afiliadas">
+    <button role="tab" class="ptab" data-pt="af-emp" aria-selected="true">Empresas</button>
+    <button role="tab" class="ptab" data-pt="af-tal" aria-selected="false">Conoce el talento</button>
+  </div>
+  <div class="ppanel" id="af-tal" role="tabpanel" hidden>
+    <h3 class="ac-h">Talento de la Academia Conumano</h3>
+    <p class="lead small-lead">Entra con el código de tu diagnóstico y tu clave de acceso. Si te interesa un alumno, Conumano te lo presenta.</p>
+    <div class="embed-wrap"><iframe class="embed" id="af-talento" title="Talento de la Academia Conumano" loading="lazy"></iframe></div>
+  </div>
+  <div class="ppanel" id="af-emp" role="tabpanel">
   <section class="logos" id="logos" aria-label="Logotipos de empresas afiliadas"></section>
   <p class="small">Mostramos el logotipo solo de las empresas que lo autorizan en su registro.</p>
-
-  <form class="formcard" id="f-apl" name="aplicacion" method="POST" enctype="multipart/form-data" novalidate>
-    <input type="hidden" name="form-name" value="aplicacion"><p hidden><label>No llenar <input name="bot-field"></label></p>
-    <div class="formhead"><span class="eyebrow">Solo alumnos de Conumano</span><h3>Aplica a una empresa afiliada</h3><p class="small">Si eres alumno de la escuela de líderes, cuéntanos a dónde te gustaría crecer.</p></div>
-    <div class="fields">
-      <label class="f">Nombre completo<input name="nombre" required autocomplete="name"></label>
-      <label class="f">Correo<input name="correo" type="email" required autocomplete="email"></label>
-      <label class="f">WhatsApp<input name="whatsapp" type="tel" autocomplete="tel"></label>
-      <label class="f">Ciudad<input name="ciudad"></label>
-      <label class="f">Generación o curso de Conumano<input name="generacion" required></label>
-      <label class="f">Empresa afiliada de tu interés<select name="empresa"><option>Cualquiera</option></select></label>
-      <label class="f">Área de interés<select name="area"><option>Administración</option><option>Ventas</option><option>Operaciones</option><option>Recursos humanos</option><option>Tecnología</option><option>Otra</option></select></label>
-      <label class="f">Tipo de oportunidad<select name="tipo"><option>Empleo</option><option>Prácticas</option><option>Proyecto</option></select></label>
-    </div>
-    <label class="f">¿Por qué quieres trabajar ahí y qué aportarías?<textarea name="motivo"></textarea></label>
-    <label class="f">Tu CV (PDF)<input name="cv" type="file" accept="application/pdf"></label>
-    <div id="a-msg" class="msg" role="status"></div>
-    <div><button type="submit" class="blue">Enviar aplicación</button></div>
-  </form>
+  <div class="tal-cta"><div><b>¿Eres alumno?</b><span>Inscríbete en un curso de la Academia y crea tu gafete para que las empresas afiliadas te conozcan.</span></div><a class="btn alt" href="#cursos">Conoce nuestros cursos</a></div>
+  </div>
 </div>
 </main>
 
@@ -441,8 +513,9 @@ var SB='https://aytraxslwigggxfvbqmd.supabase.co',SBK='sb_publishable_Mut8YMOYcL
 function rpc(fn,args){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||r.status);return j})})}
 function val(f,n){var v=f.querySelector('input[name="'+n+'"]:checked');return v?+v.value:null}
 /* navegación por anclas */
-var VIEWS=['conumano','diagnostico','afiliadas'];
-function route(){var h=(location.hash||'#conumano').slice(1),v=VIEWS.indexOf(h)>=0?h:(h==='qr'?'diagnostico':'conumano');
+var VIEWS=['conumano','diagnostico','afiliadas','academia'];
+var ALIAS={qr:['diagnostico'],cursos:['academia','ac-cursos'],mentores:['academia','ac-mentores'],talento:['afiliadas','af-tal']};
+function route(){var h=(location.hash||'#conumano').slice(1),al=ALIAS[h],v=VIEWS.indexOf(h)>=0?h:(al?al[0]:'conumano');var dt=al&&al[1]||{academia:'ac-cursos',afiliadas:'af-emp'}[h];if(dt)setTimeout(function(){ptab(dt)},0);
  VIEWS.forEach(function(k){$('#v-'+k).hidden=k!==v});
  document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.v===v){a.setAttribute('aria-current','page');var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});
  window.scrollTo(0,0)}
@@ -546,7 +619,20 @@ boot();
 
 /* afiliadas */
 var lg=$('#logos');for(var i=0;i<6;i++){var d=el('div','logo empty',i<1?'Tu empresa puede estar aquí':'Logotipo de empresa afiliada');lg.appendChild(d)}
-$('#f-apl').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#a-msg');if(!f.nombre.value.trim()||!f.correo.value.trim()||!f.generacion.value.trim()){m.textContent='Completa tu nombre, correo y generación.';return}var b=f.querySelector('button[type=submit]');b.disabled=true;m.textContent='Enviando…';send(f).then(function(){m.textContent='Gracias. Tu aplicación llegó a Conumano; te contactaremos pronto.';f.reset()},function(){m.textContent='No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'}).then(function(){b.disabled=false})});
+/* pestañas y páginas embebidas */
+var EMB={'ac-mentores':['#ac-men','/mentor?embed=1'],'af-tal':['#af-talento','/talento?embed=1']};
+function ptab(id){var p=document.getElementById(id);if(!p)return;var box=p.parentNode;
+ box.querySelectorAll(':scope > .ppanel').forEach(function(x){x.hidden=x!==p});
+ box.querySelectorAll('.ptab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.pt===id?'true':'false')});
+ var e=EMB[id];if(e){var f=$(e[0]);if(!f.getAttribute('src'))f.src=e[1]}}
+document.querySelectorAll('.ptab').forEach(function(t){t.addEventListener('click',function(){ptab(t.dataset.pt)})});
+$('#ac-ins').addEventListener('click',function(){var w=$('#ac-reg-wrap'),f=$('#ac-reg');if(!f.getAttribute('src'))f.src='/academia?embed=1';w.hidden=false;setTimeout(function(){w.scrollIntoView({behavior:'smooth',block:'start'})},60)});
+try{var mg=localStorage.getItem('conumano_gafete');if(mg){var a=$('#ac-mine');a.href=mg;a.hidden=false}}catch(x){}
+window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||!e.data.conumano)return;
+ var fr=[].slice.call(document.querySelectorAll('iframe.embed')).find(function(f){return f.contentWindow===e.source});if(!fr)return;
+ if(e.data.conumano==='h')fr.style.height=Math.max(420,Math.min(4000,e.data.h|0))+'px';
+ if(e.data.conumano==='top'){var y=fr.getBoundingClientRect().top+scrollY-80;if(Math.abs(scrollY-y)>40)window.scrollTo({top:y,behavior:'smooth'})}
+ if(e.data.conumano==='gafete'&&e.data.url){try{localStorage.setItem('conumano_gafete',e.data.url)}catch(x){}var a2=$('#ac-mine');a2.href=e.data.url;a2.hidden=false}});
 route();
 })();
 </script>

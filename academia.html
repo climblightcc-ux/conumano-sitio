@@ -16,10 +16,10 @@
 <main>
  <div class="col fade" id="s-hi">
   <span class="k">Academia Conumano</span>
-  <h2>Crea tu gafete de talento.</h2>
+  <h2>Inscríbete y crea tu gafete de talento.</h2>
   <p class="lead">Tus mentores califican tus 6 habilidades y las empresas aliadas pueden conocerte. Tu teléfono y tu correo nunca se muestran.</p>
   <button class="btn" data-go="s-datos">Comenzar</button>
-  <p class="note">Para alumnos inscritos en la Academia. Conumano confirma tu registro antes de mostrar tu gafete.</p>
+  <p class="note">Cuatrimestre de habilidades blandas para líderes. Conumano te contacta por WhatsApp para confirmar tu lugar y tu forma de pago.</p>
  </div>
 
  <form class="col fade" id="s-datos" hidden novalidate>
@@ -50,7 +50,7 @@
   <div class="ok" aria-hidden="true">✓</div>
   <span class="k">Registro terminado</span>
   <h2>Tu gafete está creado.</h2>
-  <p class="lead">Conumano confirma tu inscripción y después tu gafete aparece para las empresas aliadas.</p>
+  <p class="lead">Conumano te contacta por WhatsApp para confirmar tu lugar en el grupo. Al confirmarse, tu gafete aparece para las empresas aliadas.</p>
   <div class="box t"><b>Guarda este enlace.</b> Es tu acceso para ver tu gafete, escribir tu proyecto final u ocultarte.</div>
   <p class="linkbox" id="l-gafete"></p>
   <button class="btn t" id="b-copy">Copiar mi enlace</button>
@@ -61,7 +61,7 @@
 (function(){
 var sb=TC.client(),D={};
 function $(i){return document.getElementById(i)}
-function go(id){['s-hi','s-datos','s-permiso','s-listo'].forEach(function(k){$(k).hidden=k!==id});window.scrollTo(0,0)}
+function go(id){['s-hi','s-datos','s-permiso','s-listo'].forEach(function(k){$(k).hidden=k!==id});window.scrollTo(0,0);TC.toParent({conumano:'top'})}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
 $('s-datos').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('m-datos');m.textContent='';
  var req=['nombre','nacimiento','carrera','universidad','ciudad','whatsapp','correo'];
@@ -79,7 +79,7 @@ $('b-crear').onclick=function(){var b=this,m=$('m-permiso');m.textContent='';b.d
  if(D._cv){var path=uuid()+'.pdf';up=sb.storage.from('cv').upload(path,D._cv,{contentType:'application/pdf'}).then(function(r){if(r.error)throw new Error('cv');return path})}
  up.then(function(path){var args=Object.assign({},D);delete args._cv;args.p_cv_path=path;args.p_permiso=true;return sb.rpc('registrar_alumno',args)})
  .then(function(r){if(r.error)throw r.error;var url=location.origin+'/gafete?t='+r.data;$('l-gafete').textContent=url;$('b-ver').href=url;
-   try{localStorage.setItem('conumano_gafete',url)}catch(x){}go('s-listo')})
+   try{localStorage.setItem('conumano_gafete',url)}catch(x){}if(TC.EMBED){$('b-ver').target='_top';TC.toParent({conumano:'gafete',url:url})}go('s-listo')})
  .catch(function(err){m.textContent=err&&err.message==='cv'?'No se pudo subir tu currículum. Intenta sin él o con otro PDF.':/Fecha/.test(err&&err.message)?'Revisa tu fecha de nacimiento.':'No pudimos crear tu gafete. Revisa tu conexión e inténtalo de nuevo.'})
  .then(function(){b.textContent='Crear mi gafete';chk()})};
 $('b-copy').onclick=function(){TC.copy($('l-gafete').textContent,'Enlace copiado')};

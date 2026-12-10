@@ -54,17 +54,18 @@ function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i}).sort
 function lista(){
  var hk=TC.SK.find(function(k){return k[2]===F.h});
  var vis=A.filter(function(s){return(!F.c||s.carrera===F.c)&&(!F.ci||s.ciudad===F.ci)&&(!hk||(s.niveles||{})[hk[0]]===2)});
- v.innerHTML='<div class="fade"><div class="head"><div><span class="k">'+TC.esc(EMP)+'</span><h2 style="margin-top:14px">Talento Academia Conumano</h2></div><p class="note">'+vis.length+' de '+A.length+' perfiles</p></div>'+
+ v.innerHTML='<div class="fade"><div class="head"><div><span class="k">'+TC.esc(EMP)+'</span><h2 style="margin-top:14px">Talento Academia Conumano</h2></div><p class="note">'+vis.length+' de '+A.length+' perfiles'+(TC.EMBED?' · <a href="#" id="out2">Salir</a>':'')+'</p></div>'+
   '<div class="filters">'+opts('c','Todas las carreras',uniq(A.map(function(s){return s.carrera})))+opts('ci','Todas las ciudades',uniq(A.map(function(s){return s.ciudad})))+opts('h','Habilidad destacada',TC.SK.map(function(k){return k[2]}))+'</div>'+
   (A.length?'':'<p class="lead">Todavía no hay perfiles visibles. Pronto se suman los alumnos de la primera generación.</p>')+
   '<div class="grid">'+vis.map(function(s,i){var o=TC.overall(s),c=TC.pal(o);
    return '<button class="mini" data-i="'+A.indexOf(s)+'" style="--c1:'+c[0]+';--c2:'+c[1]+'"><div class="r"><div class="av">'+TC.esc(TC.ini(s.nombre))+'</div><div><h3>'+TC.esc(s.nombre)+'</h3><div class="c">'+TC.esc(s.carrera)+' · '+TC.esc(s.ciudad)+'</div></div></div><span class="ov">'+TC.ovName(o)+'</span><div class="t3">'+TC.top3(s).map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+(s.interes?'<span class="ya">✓ Ya pediste conocerle</span>':'')+'</button>'}).join('')+'</div>'+
   (A.length&&!vis.length?'<p class="note">No hay perfiles con esos filtros.</p>':'')+'</div>';
+ if(document.getElementById('out2'))document.getElementById('out2').onclick=function(e){e.preventDefault();document.getElementById('out').click()};
  v.querySelectorAll('select[data-f]').forEach(function(s){s.onchange=function(){F[s.dataset.f]=s.value;lista()}});
  v.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){ver(A[+b.dataset.i])}})}
 function ver(s){var m=document.createElement('div'),n=TC.esc(s.nombre.split(' ')[0]);m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
  m.innerHTML='<div class="modal-in fade"><button class="x">Cerrar ✕</button>'+TC.badge(s)+(s.interes?'<div class="box t">Ya pediste conocer a '+n+'. Conumano te contactará por WhatsApp.</div>':'<button class="btn t" id="mi">Me interesa</button><p class="note" style="text-align:center;margin-top:-8px">Conumano te presenta con '+n+'. No necesitas sus datos.</p>')+'</div>';
- document.body.appendChild(m);m.querySelector('.x').focus();
+ document.body.appendChild(m);TC.toParent({conumano:'top'});window.scrollTo(0,0);m.querySelector('.x').focus({preventScroll:true});
  function close(){m.remove();document.removeEventListener('keydown',esc)}function esc(e){if(e.key==='Escape')close()}
  document.addEventListener('keydown',esc);m.onclick=function(e){if(e.target===m||e.target.classList.contains('x'))close()};
  var b=m.querySelector('#mi');if(b)b.onclick=function(){b.disabled=true;b.textContent='Enviando…';

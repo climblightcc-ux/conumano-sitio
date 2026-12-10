@@ -1,5 +1,12 @@
 /* Talento Conumano: funciones comunes */
 var TC=(function(){
+ var EMBED=false;try{EMBED=window.self!==window.top||/[?&]embed=1/.test(location.search)}catch(x){EMBED=true}
+ if(EMBED){document.documentElement.classList.add('embed');
+  var post=function(m){try{window.parent.postMessage(m,location.origin)}catch(x){}};
+  var send=function(){var h=document.body.getBoundingClientRect().height,mi=document.querySelector('.modal-in');if(mi)h=Math.max(h,mi.getBoundingClientRect().bottom+window.scrollY+16);post({conumano:'h',h:Math.ceil(h)+24})};
+  document.addEventListener('DOMContentLoaded',function(){send();if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);setInterval(send,1500)});
+  window.addEventListener('load',send)}
+ function toParent(m){if(EMBED)try{window.parent.postMessage(m,location.origin)}catch(x){}}
  var SB='https://aytraxslwigggxfvbqmd.supabase.co',SBK='sb_publishable_Mut8YMOYcLzcTCILXJHIfw_P6Z-O54D';
  var SK=[['curiosidad','CUR','Curiosidad'],['disciplina','DIS','Disciplina'],['comunicacion','COM','Comunicación'],['inteligencia_emocional','IEM','Inteligencia emocional'],['creatividad','CRE','Creatividad'],['liderazgo','LID','Liderazgo']];
  var LV=['En desarrollo','Competente','Destacado'];
@@ -28,5 +35,5 @@ var TC=(function(){
  function toast(t){var x=document.getElementById('toast');if(!x){x=document.createElement('div');x.id='toast';x.className='toast';x.setAttribute('role','status');document.body.appendChild(x)}x.textContent=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(function(){x.classList.remove('on')},2000)}
  function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok||'Copiado')},function(){prompt('Copia el texto:',t)})}catch(x){prompt('Copia el texto:',t)}}
  function wa(num,txt){var n=String(num||'').replace(/\D/g,'');if(n.length===10)n='52'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(txt)}
- return {SK:SK,LV:LV,client:client,esc:esc,ini:ini,badge:badge,overall:overall,ovName:ovName,pal:pal,top3:top3,rated:rated,toast:toast,copy:copy,wa:wa};
+ return {EMBED:EMBED,toParent:toParent,SK:SK,LV:LV,client:client,esc:esc,ini:ini,badge:badge,overall:overall,ovName:ovName,pal:pal,top3:top3,rated:rated,toast:toast,copy:copy,wa:wa};
 })();
