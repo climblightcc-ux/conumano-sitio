@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talento Academia Conumano · Empresas afiliadas</title>
+<link rel="icon" type="image/png" href="isotipo.png">
+<link rel="apple-touch-icon" href="isotipo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="talento.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="talento.js"></script>
+<style>
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 24px}
+.filters select{height:44px;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;font:14px 'DM Sans';background:#fff;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.mini{border:0;border-radius:18px;padding:18px;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));text-align:left;display:flex;flex-direction:column;gap:12px;min-height:196px;transition:transform .15s,box-shadow .15s}
+.mini:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(22,128,138,.25)}
+.mini .r{display:flex;align-items:center;gap:12px}
+.mini .av{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:18px;flex:none}
+.mini h3{font-size:16px;line-height:1.25}.mini .c{font-size:12.5px;opacity:.92}
+.mini .ov{align-self:flex-start;font-family:Manrope,sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:4px 9px;border-radius:8px}
+.mini .t3{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.mini .t3 span{font-size:11.5px;background:rgba(255,255,255,.2);padding:4px 9px;border-radius:99px}
+.mini .ya{font-size:12px;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(10,20,20,.55);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
+.modal-in{background:#fff;border-radius:24px;padding:22px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:18px;margin:auto 0}
+.x{align-self:flex-end;border:0;background:none;color:var(--muted);font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><img src="isotipo.png" alt="Conumano"></a><span class="t">Talento Academia Conumano</span><span class="sp"></span><button class="lnk" id="out" hidden>Salir</button></header>
+<main id="v"></main>
+<script>
+(function(){
+var sb=TC.client(),v=document.getElementById('v'),K=null,A=[],F={c:'',ci:'',h:''},EMP='';
+function $(i){return document.getElementById(i)}
+try{K=JSON.parse(sessionStorage.getItem('conumano_talento')||'null')}catch(x){}
+function login(msg){$('out').hidden=true;
+ v.innerHTML='<form class="col fade" id="fl" novalidate><span class="k">Empresas afiliadas</span><h2>Conoce el talento de la Academia.</h2>'+
+  '<label class="f">Código de tu empresa<input id="c" autocapitalize="characters" placeholder="EMPRESA-1234" required></label>'+
+  '<label class="f">Clave de acceso<input id="p" autocapitalize="characters" autocomplete="current-password" placeholder="ABCD-1234" required></label>'+
+  '<p class="msg" id="lm" role="status">'+TC.esc(msg||'')+'</p><button class="btn" type="submit">Entrar</button>'+
+  '<p class="note">El código es el mismo de tu diagnóstico. La clave de acceso te la envía Conumano cuando aprueba a tu empresa como afiliada.</p></form>';
+ $('fl').onsubmit=function(e){e.preventDefault();var c=$('c').value.trim(),p=$('p').value.trim();if(!c||!p){$('lm').textContent='Escribe tu código y tu clave.';return}
+  $('lm').textContent='Entrando…';K={c:c.toUpperCase(),p:p.toUpperCase()};load()}}
+function load(){sb.rpc('talento_listar',{p_codigo:K.c,p_clave:K.p}).then(function(r){
+ if(r.error||!r.data||r.data.error){var m=r.data&&r.data.error||'No pudimos entrar. Revisa tu conexión.';K=null;try{sessionStorage.removeItem('conumano_talento')}catch(x){}login(m);return}
+ try{sessionStorage.setItem('conumano_talento',JSON.stringify(K))}catch(x){}
+ EMP=r.data.empresa;A=r.data.alumnos||[];$('out').hidden=false;lista()})}
+function opts(id,label,vals){return '<select data-f="'+id+'" aria-label="'+label+'"><option value="">'+label+'</option>'+vals.map(function(x){return '<option'+(x===F[id]?' selected':'')+'>'+TC.esc(x)+'</option>'}).join('')+'</select>'}
+function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i}).sort()}
+function lista(){
+ var hk=TC.SK.find(function(k){return k[2]===F.h});
+ var vis=A.filter(function(s){return(!F.c||s.carrera===F.c)&&(!F.ci||s.ciudad===F.ci)&&(!hk||(s.niveles||{})[hk[0]]===2)});
+ v.innerHTML='<div class="fade"><div class="head"><div><span class="k">'+TC.esc(EMP)+'</span><h2 style="margin-top:14px">Talento Academia Conumano</h2></div><p class="note">'+vis.length+' de '+A.length+' perfiles</p></div>'+
+  '<div class="filters">'+opts('c','Todas las carreras',uniq(A.map(function(s){return s.carrera})))+opts('ci','Todas las ciudades',uniq(A.map(function(s){return s.ciudad})))+opts('h','Habilidad destacada',TC.SK.map(function(k){return k[2]}))+'</div>'+
+  (A.length?'':'<p class="lead">Todavía no hay perfiles visibles. Pronto se suman los alumnos de la primera generación.</p>')+
+  '<div class="grid">'+vis.map(function(s,i){var o=TC.overall(s),c=TC.pal(o);
+   return '<button class="mini" data-i="'+A.indexOf(s)+'" style="--c1:'+c[0]+';--c2:'+c[1]+'"><div class="r"><div class="av">'+TC.esc(TC.ini(s.nombre))+'</div><div><h3>'+TC.esc(s.nombre)+'</h3><div class="c">'+TC.esc(s.carrera)+' · '+TC.esc(s.ciudad)+'</div></div></div><span class="ov">'+TC.ovName(o)+'</span><div class="t3">'+TC.top3(s).map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+(s.interes?'<span class="ya">✓ Ya pediste conocerle</span>':'')+'</button>'}).join('')+'</div>'+
+  (A.length&&!vis.length?'<p class="note">No hay perfiles con esos filtros.</p>':'')+'</div>';
+ v.querySelectorAll('select[data-f]').forEach(function(s){s.onchange=function(){F[s.dataset.f]=s.value;lista()}});
+ v.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){ver(A[+b.dataset.i])}})}
+function ver(s){var m=document.createElement('div'),n=TC.esc(s.nombre.split(' ')[0]);m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+ m.innerHTML='<div class="modal-in fade"><button class="x">Cerrar ✕</button>'+TC.badge(s)+(s.interes?'<div class="box t">Ya pediste conocer a '+n+'. Conumano te contactará por WhatsApp.</div>':'<button class="btn t" id="mi">Me interesa</button><p class="note" style="text-align:center;margin-top:-8px">Conumano te presenta con '+n+'. No necesitas sus datos.</p>')+'</div>';
+ document.body.appendChild(m);m.querySelector('.x').focus();
+ function close(){m.remove();document.removeEventListener('keydown',esc)}function esc(e){if(e.key==='Escape')close()}
+ document.addEventListener('keydown',esc);m.onclick=function(e){if(e.target===m||e.target.classList.contains('x'))close()};
+ var b=m.querySelector('#mi');if(b)b.onclick=function(){b.disabled=true;b.textContent='Enviando…';
+  sb.rpc('talento_interes',{p_codigo:K.c,p_clave:K.p,p_alumno:s.id}).then(function(r){
+   if(r.error||r.data.error){b.disabled=false;b.textContent='Me interesa';TC.toast(r.data&&r.data.error||'No se envió. Intenta de nuevo.');return}
+   s.interes=true;lista();m.querySelector('.modal-in').innerHTML='<div class="ok" aria-hidden="true">✓</div><span class="k">Solicitud enviada</span><h2 style="font-size:26px">Te presentamos a '+n+'.</h2><p class="lead" style="font-size:15.5px">Conumano habla primero con '+n+' y te contacta por WhatsApp en menos de 48 horas.</p><button class="btn ghost" id="cl">Seguir viendo perfiles</button>';
+   m.querySelector('#cl').onclick=close})}}
+$('out').onclick=function(){K=null;try{sessionStorage.removeItem('conumano_talento')}catch(x){}login()};
+if(K)load();else login();
+})();
+</script>
+</body>
+</html>

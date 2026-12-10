@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mentores · Academia Conumano</title>
+<link rel="icon" type="image/png" href="isotipo.png">
+<link rel="apple-touch-icon" href="isotipo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mentor">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="talento.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="talento.js"></script>
+<style>
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff;text-align:left;width:100%}
+.item .g{flex:1}.item h3{font-size:16px}.item p{font-size:13.5px;color:var(--muted)}
+.item:hover{border-color:var(--brand)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skill{height:58px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:600}
+.skill:hover{border-color:var(--brand)}
+.stu{display:flex;align-items:center;gap:14px}
+.stu .av{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:20px;flex:none}
+.lvb{min-height:68px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left;padding:12px 18px;display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:16px;width:100%}
+.lvb small{font-weight:400;color:var(--muted);font-size:13.5px}
+.lvb.sel{background:var(--accent);border-color:var(--accent);color:#fff}.lvb.sel small{color:#d9f0f1}
+.lvb:hover{border-color:var(--brand)}
+.lvbs{display:flex;flex-direction:column;gap:10px}
+.lnk2{background:none;border:0;color:var(--accent);font-size:14px;text-decoration:underline;align-self:flex-start}
+</style>
+</head>
+<body>
+<header class="top"><img src="isotipo.png" alt="Conumano"><span class="t">Mentores</span><span class="sp"></span><button class="lnk" id="out" hidden>Salir</button></header>
+<main><div class="col" id="v"><p class="note">Cargando…</p></div></main>
+<script>
+(function(){
+var sb=TC.client(),v=document.getElementById('v'),M={},LVD=[['En desarrollo','Lo intenta, necesita acompañamiento'],['Competente','Lo hace bien por sí mismo'],['Destacado','Lo hace y ayuda a otros a lograrlo']];
+function $(i){return document.getElementById(i)}
+function view(h){v.innerHTML='<div class="col fade" style="gap:22px">'+h+'</div>';window.scrollTo(0,0)}
+function login(msg){$('out').hidden=true;
+ view('<span class="k">Mentores</span><h2>Entra a calificar.</h2><label class="f">Correo<input id="mail" type="email" autocomplete="username"></label><label class="f">Contraseña<input id="pass" type="password" autocomplete="current-password"></label><p class="msg" id="lm" role="status">'+(msg||'')+'</p><button class="btn" id="enter">Entrar</button><p class="note">¿Primera vez? <a href="#" id="send">Envíame un enlace al correo</a> y después crea tu contraseña.</p>');
+ $('enter').onclick=function(){var m=$('mail').value.trim(),p=$('pass').value;if(!m||!p){$('lm').textContent='Escribe tu correo y tu contraseña.';return}$('lm').textContent='Entrando…';
+  sb.auth.signInWithPassword({email:m,password:p}).then(function(r){if(r.error)$('lm').textContent='Correo o contraseña incorrectos. Si es tu primera vez, usa el enlace al correo.'})};
+ $('pass').onkeydown=function(e){if(e.key==='Enter')$('enter').click()};
+ $('send').onclick=function(e){e.preventDefault();var m=$('mail').value.trim();if(!m){$('lm').textContent='Escribe tu correo.';return}$('lm').textContent='Enviando…';
+  sb.auth.signInWithOtp({email:m,options:{emailRedirectTo:location.origin+'/mentor'}}).then(function(r){$('lm').textContent=r.error?'Tu correo no está registrado como mentor. Pide a Conumano que te dé de alta.':'Listo. Revisa tu correo y abre el enlace.'})}}
+function grupos(){$('out').hidden=false;
+ sb.rpc('mentor_grupos').then(function(r){
+  if(r.error){view('<span class="k">Mentores</span><h2>Sin acceso.</h2><p class="lead">Este correo no está activo como mentor de la Academia. Escríbele a Conumano.</p>');return}
+  M.nombre=r.data.mentor;var gs=r.data.grupos||[];
+  view('<span class="k">Hola, '+TC.esc((M.nombre||'').split(' ')[0])+'</span><h2>Tus grupos</h2>'+(gs.length?'<div class="list">'+gs.map(function(g,i){return '<button class="item" data-g="'+i+'"><div class="g"><h3>'+TC.esc(g.nombre)+'</h3><p>'+TC.esc(g.generacion)+' · '+g.alumnos+' alumnos</p></div><span aria-hidden="true">→</span></button>'}).join('')+'</div>':'<p class="lead">Aún no tienes grupos asignados.</p>')+
+   '<button class="lnk2" id="pw">Crear o cambiar mi contraseña</button>');
+  v.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){M.g=gs[+b.dataset.g];tema()}});
+  $('pw').onclick=pass})}
+function pass(){view('<span class="k">Tu contraseña</span><h2>Crea tu contraseña.</h2><label class="f">Nueva contraseña (mínimo 8)<input id="np" type="password" autocomplete="new-password"></label><p class="msg" id="pm"></p><button class="btn" id="sp">Guardar</button><button class="btn ghost" id="bk">Volver</button>');
+ $('bk').onclick=grupos;$('sp').onclick=function(){var p=$('np').value;if(p.length<8){$('pm').textContent='Usa al menos 8 caracteres.';return}
+  sb.auth.updateUser({password:p}).then(function(r){if(r.error)$('pm').textContent='No se guardó: '+r.error.message;else{TC.toast('Contraseña guardada');grupos()}})}}
+function tema(){view('<span class="k">'+TC.esc(M.g.nombre)+'</span><h2>¿Qué tema cierras hoy?</h2><div class="skills">'+TC.SK.map(function(k,i){return '<button class="skill" data-k="'+i+'">'+k[2]+'</button>'}).join('')+'</div><button class="btn ghost" id="bk">Volver a mis grupos</button>');
+ $('bk').onclick=grupos;v.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){M.k=TC.SK[+b.dataset.k];
+  sb.rpc('mentor_alumnos',{p_grupo:M.g.id,p_habilidad:M.k[0]}).then(function(r){if(r.error){TC.toast('No se pudo cargar el grupo');return}M.al=r.data||[];M.i=0;M.n=0;
+   if(!M.al.length){view('<span class="k">'+TC.esc(M.g.nombre)+'</span><h2>Este grupo aún no tiene alumnos aprobados.</h2><button class="btn ghost" id="bk">Volver</button>');$('bk').onclick=grupos;return}cal()})}})}
+function cal(){var a=M.al[M.i];
+ view('<div class="prog"><i style="width:'+(M.i/M.al.length*100)+'%"></i></div><span class="k">'+M.k[2]+' · alumno '+(M.i+1)+' de '+M.al.length+'</span>'+
+  '<div class="stu"><div class="av">'+TC.esc(TC.ini(a.nombre))+'</div><div><h3 style="font-size:20px">'+TC.esc(a.nombre)+'</h3><div class="note">'+TC.esc(a.carrera)+'</div></div></div>'+
+  '<label class="f">Comentario corto (opcional, antes de elegir)<input id="com" maxlength="200" placeholder="Ej. Hace muy buenas preguntas en equipo"></label>'+
+  '<p class="lead" style="font-size:16px;margin-bottom:-8px">¿Cómo mostró <b>'+M.k[2].toLowerCase()+'</b> en este tema?</p>'+
+  '<div class="lvbs">'+LVD.map(function(l,i){return '<button class="lvb'+(a.nivel===i?' sel':'')+'" data-l="'+i+'">'+l[0]+'<small>'+l[1]+'</small></button>'}).join('')+'</div>'+
+  '<div style="display:flex;gap:10px">'+(M.i>0?'<button class="btn ghost" id="prev">Atrás</button>':'')+'<button class="btn ghost" id="skip">Saltar</button></div>');
+ v.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var l=+b.dataset.l;v.querySelectorAll('.lvb').forEach(function(x){x.classList.remove('sel');x.disabled=true});b.classList.add('sel');
+  sb.rpc('mentor_calificar',{p_alumno:a.id,p_habilidad:M.k[0],p_nivel:l,p_comentario:$('com').value}).then(function(r){
+   if(r.error){TC.toast('No se guardó. Intenta de nuevo.');v.querySelectorAll('.lvb').forEach(function(x){x.disabled=false});return}
+   a.nivel=l;M.n++;setTimeout(next,300)})}});
+ if($('prev'))$('prev').onclick=function(){M.i--;cal()};$('skip').onclick=next}
+function next(){if(M.i<M.al.length-1){M.i++;cal()}else fin()}
+function fin(){var done=M.al.filter(function(a){return a.nivel!=null}).length;
+ view('<div class="ok" aria-hidden="true">✓</div><span class="k">Calificaciones enviadas</span><h2>¡Listo, '+TC.esc((M.nombre||'').split(' ')[0])+'!</h2><p class="lead">Calificaste '+done+' de '+M.al.length+' alumnos en '+M.k[2].toLowerCase()+'. Sus gafetes ya se actualizaron.</p><button class="btn ghost" id="bk">Volver a mis grupos</button>');$('bk').onclick=grupos}
+$('out').onclick=function(){sb.auth.signOut().then(function(){login()})};
+function start(){sb.auth.getSession().then(function(s){if(s.data.session)grupos();else login()})}
+sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_IN')grupos()});
+start();
+})();
+</script>
+</body>
+</html>

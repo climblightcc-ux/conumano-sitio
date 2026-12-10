@@ -43,10 +43,21 @@ td.e{white-space:normal;min-width:170px}
 .msg{color:var(--accent);font-size:14px}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
 [hidden]{display:none!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tab{border:0;background:var(--soft);font-weight:600}
+.tab.on{background:var(--fg);color:#fff}
+.stab.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.row input,.row select{flex:1;min-width:150px}
+.code{font-family:ui-monospace,Menlo,monospace;background:var(--accent-soft);color:var(--accent);padding:2px 7px;border-radius:6px;font-size:13px}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--soft);font-weight:700}
+.tag.p{background:#FFF4D6;color:#8a6200}.tag.a{background:var(--accent-soft);color:var(--accent)}.tag.r{background:#fbe3e3;color:#a33}
+.clave{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+h3.sec{font-family:Manrope,sans-serif;font-size:16px;margin:22px 0 10px}
 </style>
 </head>
 <body>
-<header><img src="/isotipo.png" alt="Conumano"><h2 style="font-size:18px">Panel de diagnósticos</h2><span class="sp"></span><button id="out" hidden>Salir</button></header>
+<header><img src="/isotipo.png" alt="Conumano"><h2 style="font-size:18px">Panel Conumano</h2><span class="sp"></span><button id="out" hidden>Salir</button></header>
 <main>
   <section id="login" class="login" hidden>
     <h1>Entrar</h1>
@@ -58,6 +69,8 @@ td.e{white-space:normal;min-width:170px}
   </section>
 
   <section id="app" hidden>
+    <div class="tabs"><button class="tab on" data-tab="diag">Diagnósticos</button><button class="tab" data-tab="tal">Talento</button></div>
+    <div id="diag">
     <div class="kpis" id="kpis"></div>
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
       <input id="q" placeholder="Buscar empresa" style="flex:1;min-width:200px">
@@ -71,6 +84,12 @@ td.e{white-space:normal;min-width:170px}
     </div>
     <div class="tbl"><table id="tb"></table></div>
     <p class="small" style="margin-top:12px">El enlace del cliente muestra solo los totales y se actualiza solo. Los resultados aparecen cuando hay 10 colaboradores o más.</p>
+    </div>
+    <div id="tal" hidden>
+      <div class="kpis" id="tkpis"></div>
+      <div class="tabs"><button class="stab on" data-st="alu">Alumnos</button><button class="stab" data-st="int">Me interesa</button><button class="stab" data-st="emp">Empresas</button><button class="stab" data-st="men">Mentores y grupos</button><button id="treload">Actualizar</button><span class="msg" id="tmsg"></span></div>
+      <div id="tbody"></div>
+    </div>
   </section>
 
   <section id="noadmin" class="login" hidden><h1>Sin acceso</h1><p class="small">Este correo no está autorizado como administrador de Conumano.</p></section>
@@ -127,6 +146,88 @@ $('tb').addEventListener('click',function(e){var t=e.target.getAttribute('data-c
  var u=link(t);try{navigator.clipboard.writeText(u).then(function(){$('amsg').textContent='Enlace copiado.'},function(){$('amsg').textContent=u})}catch(x){$('amsg').textContent=u}});
 $('tb').addEventListener('change',function(e){var id=e.target.getAttribute('data-id');if(!id)return;
  sb.from('empresas').update({etapa:e.target.value}).eq('id',id).then(function(r){$('amsg').textContent=r.error?'No se guardó: '+r.error.message:'Etapa guardada.'})});
+
+/* ===== Talento ===== */
+var T={st:'alu',alu:[],gr:[],me:[],acc:[],int:[],f:'pendiente',clave:null};
+var SKN={curiosidad:'Curiosidad',disciplina:'Disciplina',comunicacion:'Comunicación',inteligencia_emocional:'Intel. emocional',creatividad:'Creatividad',liderazgo:'Liderazgo'};
+function tmsg(t){$('tmsg').textContent=t||''}
+function wa2(n,txt){n=String(n||'').replace(/\D/g,'');if(n.length===10)n='52'+n;return 'https://wa.me/'+n+'?text='+encodeURIComponent(txt)}
+function tload(){tmsg('Cargando…');Promise.all([
+  sb.from('talento_alumnos').select('*').order('creado',{ascending:false}),
+  sb.from('grupos').select('id,nombre,generacion,mentor_id').order('nombre'),
+  sb.from('mentores').select('*').order('nombre'),
+  sb.from('empresa_acceso').select('empresa_id,activo,creado'),
+  sb.from('intereses').select('id,estado,creado,empresas(nombre,codigo),alumnos(nombre,carrera,whatsapp)').order('creado',{ascending:false})
+ ]).then(function(r){var e=r.find(function(x){return x.error});if(e){tmsg('No se pudo cargar: '+e.error.message);return}
+  T.alu=r[0].data;T.gr=r[1].data;T.me=r[2].data;T.acc=r[3].data;T.int=r[4].data;tmsg('');trender()})}
+function trender(){
+ var opor=T.int.map(function(i){return i.alumnos&&i.alumnos.nombre}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).length;
+ $('tkpis').innerHTML=[[T.alu.filter(function(a){return a.estado==='pendiente'}).length,'Alumnos por aprobar'],[T.alu.filter(function(a){return a.estado==='aprobado'}).length,'Alumnos aprobados'],[T.acc.filter(function(a){return a.activo}).length,'Empresas con acceso'],[opor+' / 20','Alumnos con oportunidad (meta oct 2027)']].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
+ document.querySelectorAll('.stab').forEach(function(b){b.classList.toggle('on',b.dataset.st===T.st)});
+ var h='';
+ if(T.st==='alu'){
+  h='<div class="row"><select id="af">'+[['pendiente','Por aprobar'],['aprobado','Aprobados'],['rechazado','Rechazados'],['','Todos']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===T.f?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>';
+  var L=T.alu.filter(function(a){return !T.f||a.estado===T.f});
+  h+='<div class="tbl"><table><tr><th>Alumno</th><th>Contacto</th><th>Estado</th><th>Grupo</th><th>Temas</th><th>Acciones</th></tr>'+L.map(function(a){
+   var gopt='<select data-grupo="'+a.id+'"><option value="">Sin grupo</option>'+T.gr.map(function(g){return '<option value="'+g.id+'"'+(g.id===a.grupo_id?' selected':'')+'>'+esc(g.nombre)+'</option>'}).join('')+'</select>';
+   var link=location.origin+'/gafete?t='+a.token;
+   return '<tr><td class="e"><b>'+esc(a.nombre)+'</b><div class="small">'+esc(a.carrera)+' · '+esc(a.universidad)+' · '+esc(a.ciudad)+(a.promedio!=null?' · '+a.promedio:'')+'</div>'+(a.mayor?'':'<div class="small" style="color:#a33">Menor de 18: su gafete no se muestra</div>')+'</td>'+
+    '<td><a href="'+wa2(a.whatsapp,'Hola '+a.nombre.split(' ')[0]+', aquí está tu gafete de Academia Conumano: '+link)+'" target="_blank" rel="noopener">'+esc(a.whatsapp)+'</a><div class="small">'+esc(a.correo)+'</div></td>'+
+    '<td><span class="tag '+a.estado[0]+'">'+({pendiente:'Por aprobar',aprobado:'Aprobado',rechazado:'Rechazado'})[a.estado]+'</span>'+(a.estado==='aprobado'&&!a.visible?'<div class="small">Oculto por el alumno</div>':'')+'</td>'+
+    '<td>'+gopt+'</td><td>'+a.temas+' / 6</td><td>'+
+    (a.estado!=='aprobado'?'<button class="go" data-apr="'+a.id+'">Aprobar</button> ':'')+(a.estado!=='rechazado'?'<button data-rech="'+a.id+'">Rechazar</button> ':'')+
+    '<button data-copyl="'+esc(link)+'">Enlace</button> '+(a.cv_path?'<button data-cv="'+esc(a.cv_path)+'">CV</button>':'')+'</td></tr>'}).join('')+
+   (L.length?'':'<tr><td colspan="6" class="small">No hay alumnos en esta lista. Comparte '+location.origin+'/academia con tus alumnos.</td></tr>')+'</table></div>'+
+   '<p class="small" style="margin-top:12px">Al aprobar, asígnale un grupo para que su mentor pueda calificarlo. El gafete se muestra a empresas solo si está aprobado, es mayor de 18 y no se ocultó.</p>'}
+ if(T.st==='int'){
+  h='<div class="tbl"><table><tr><th>Empresa</th><th>Alumno</th><th>Fecha</th><th>Estado</th><th>Contactar</th></tr>'+T.int.map(function(i){var a=i.alumnos||{},e=i.empresas||{};
+   return '<tr><td><b>'+esc(e.nombre)+'</b><div class="small">'+esc(e.codigo)+'</div></td><td>'+esc(a.nombre)+'<div class="small">'+esc(a.carrera)+'</div></td><td>'+esc((i.creado||'').slice(0,10))+'</td>'+
+    '<td><select data-int="'+i.id+'">'+[['nuevo','Nuevo'],['contactado','Contactado'],['cerrado','Cerrado']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===i.estado?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></td>'+
+    '<td><a class="btn" href="'+wa2(a.whatsapp,'Hola '+(a.nombre||'').split(' ')[0]+', soy de Conumano. La empresa '+(e.nombre||'')+' vio tu gafete y le interesa conocerte. ¿Te gustaría que te presentemos?')+'" target="_blank" rel="noopener">WhatsApp al alumno</a></td></tr>'}).join('')+
+   (T.int.length?'':'<tr><td colspan="5" class="small">Aún no hay solicitudes.</td></tr>')+'</table></div>'}
+ if(T.st==='emp'){
+  h=(T.clave?'<div class="clave"><b>Clave de '+esc(T.clave.nombre)+':</b> <span class="code">'+esc(T.clave.clave)+'</span><div class="small" style="margin-top:6px">Se muestra solo esta vez. Envíala ahora.</div><div style="margin-top:10px">'+(T.clave.wa?'<a class="btn" target="_blank" rel="noopener" href="'+wa2(T.clave.wa,T.clave.msg)+'">Enviar por WhatsApp</a> ':'')+'<button data-copymsg="1">Copiar mensaje</button></div></div>':'')+
+   '<div class="tbl"><table><tr><th>Empresa</th><th>Diagnóstico</th><th>Acceso a Talento</th><th></th></tr>'+rows.map(function(r){var a=T.acc.find(function(x){return x.empresa_id===r.id});
+   return '<tr><td class="e"><b>'+esc(r.nombre)+'</b><div class="small">'+esc(r.codigo)+'</div></td><td>'+(r.resultado_listo?'Resultado listo':r.n_colaboradores+' colaboradores')+'</td><td>'+(a&&a.activo?'<span class="tag a">Activo</span>':a?'<span class="tag r">Quitado</span>':'<span class="small">Sin acceso</span>')+'</td>'+
+    '<td><button class="go" data-clave="'+r.id+'">'+(a?'Nueva clave':'Aprobar y generar clave')+'</button> '+(a&&a.activo?'<button data-quitar="'+r.id+'">Quitar acceso</button>':'')+'</td></tr>'}).join('')+'</table></div>'+
+   '<p class="small" style="margin-top:12px">La empresa entra en '+location.origin+'/talento con su código del diagnóstico y esta clave. Una clave nueva reemplaza a la anterior.</p>'}
+ if(T.st==='men'){
+  h='<h3 class="sec">Agregar mentor</h3><div class="row"><input id="mn" placeholder="Nombre"><input id="mc" type="email" placeholder="Correo"><input id="mw" placeholder="WhatsApp"><button class="go" id="madd">Agregar</button></div>'+
+   '<div class="tbl"><table><tr><th>Mentor</th><th>Grupos</th><th>Estado</th><th></th></tr>'+T.me.map(function(m){var gs=T.gr.filter(function(g){return g.mentor_id===m.id}).map(function(g){return g.nombre});
+    return '<tr><td><b>'+esc(m.nombre)+'</b><div class="small">'+esc(m.correo)+'</div></td><td>'+(gs.length?esc(gs.join(', ')):'<span class="small">—</span>')+'</td><td>'+(m.activo?'<span class="tag a">Activo</span>':'<span class="tag r">Inactivo</span>')+'</td><td><button data-mact="'+m.id+'" data-v="'+(!m.activo)+'">'+(m.activo?'Desactivar':'Activar')+'</button> '+(m.whatsapp?'<a class="btn" target="_blank" rel="noopener" href="'+wa2(m.whatsapp,'Hola '+m.nombre.split(' ')[0]+', ya eres mentor de Academia Conumano. Entra a '+location.origin+'/mentor con tu correo '+m.correo+': la primera vez pide el enlace al correo y luego crea tu contraseña.')+'">Enviar acceso</a>':'')+'</td></tr>'}).join('')+
+   (T.me.length?'':'<tr><td colspan="4" class="small">Aún no hay mentores.</td></tr>')+'</table></div>'+
+   '<h3 class="sec">Agregar grupo</h3><div class="row"><input id="gn" placeholder="Nombre del grupo (ej. Martes y jueves)"><input id="gg" placeholder="Generación" value="Gen 1 · 2027"><select id="gm"><option value="">Mentor</option>'+T.me.filter(function(m){return m.activo}).map(function(m){return '<option value="'+m.id+'">'+esc(m.nombre)+'</option>'}).join('')+'</select><button class="go" id="gadd">Agregar</button></div>'+
+   '<div class="tbl"><table><tr><th>Grupo</th><th>Generación</th><th>Mentor</th><th>Alumnos</th></tr>'+T.gr.map(function(g){return '<tr><td><b>'+esc(g.nombre)+'</b></td><td>'+esc(g.generacion)+'</td><td><select data-gmen="'+g.id+'"><option value="">Sin mentor</option>'+T.me.map(function(m){return '<option value="'+m.id+'"'+(m.id===g.mentor_id?' selected':'')+'>'+esc(m.nombre)+'</option>'}).join('')+'</select></td><td>'+T.alu.filter(function(a){return a.grupo_id===g.id&&a.estado==='aprobado'}).length+'</td></tr>'}).join('')+
+   (T.gr.length?'':'<tr><td colspan="4" class="small">Aún no hay grupos.</td></tr>')+'</table></div>'}
+ $('tbody').innerHTML=h;
+ if($('madd'))$('madd').onclick=function(){var n=$('mn').value.trim(),c=$('mc').value.trim().toLowerCase(),w=$('mw').value.trim();if(!n||!c){tmsg('Escribe nombre y correo del mentor.');return}
+  sb.from('mentores').insert({nombre:n,correo:c,whatsapp:w||null}).then(function(r){tmsg(r.error?(/duplicate/.test(r.error.message)?'Ese correo ya está registrado.':'No se guardó: '+r.error.message):'Mentor agregado.');if(!r.error)tload()})};
+ if($('gadd'))$('gadd').onclick=function(){var n=$('gn').value.trim();if(!n){tmsg('Escribe el nombre del grupo.');return}
+  sb.from('grupos').insert({nombre:n,generacion:$('gg').value.trim()||'Gen 1 · 2027',mentor_id:$('gm').value||null}).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Grupo agregado.');if(!r.error)tload()})};
+ if($('af'))$('af').onchange=function(){T.f=this.value;trender()};
+}
+$('tbody').addEventListener('click',function(e){var t=e.target,d=t.dataset;if(!d)return;
+ if(d.apr){var g=document.querySelector('[data-grupo="'+d.apr+'"]').value;if(!g&&!confirm('No le has asignado grupo. ¿Aprobar de todos modos?'))return;
+  sb.from('alumnos').update({estado:'aprobado',grupo_id:g||null}).eq('id',d.apr).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Alumno aprobado.');if(!r.error)tload()})}
+ if(d.rech)sb.from('alumnos').update({estado:'rechazado'}).eq('id',d.rech).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Alumno rechazado.');if(!r.error)tload()});
+ if(d.copyl){try{navigator.clipboard.writeText(d.copyl).then(function(){tmsg('Enlace del gafete copiado.')})}catch(x){tmsg(d.copyl)}}
+ if(d.cv)sb.storage.from('cv').createSignedUrl(d.cv,300).then(function(r){if(r.error){tmsg('No se pudo abrir el CV.');return}window.open(r.data.signedUrl,'_blank','noopener')});
+ if(d.clave){var r0=rows.find(function(x){return x.id===d.clave});if(!confirm('¿Generar clave de acceso para '+r0.nombre+'? Si ya tenía una, la anterior deja de funcionar.'))return;
+  sb.rpc('admin_clave_empresa',{p_empresa:d.clave}).then(function(r){if(r.error){tmsg('No se generó: '+r.error.message);return}
+   var wa=(r0.whatsapp||'').replace(/\D/g,''),msg='Hola '+((r0.contacto||'').split(' ')[0])+', '+r0.nombre+' ya es empresa afiliada a Conumano. Conoce el talento de la Academia en '+location.origin+'/talento\nCódigo: '+r0.codigo+'\nClave: '+r.data;
+   T.clave={nombre:r0.nombre,clave:r.data,wa:wa,msg:msg};tload()})}
+ if(d.copymsg){try{navigator.clipboard.writeText(T.clave.msg).then(function(){tmsg('Mensaje copiado.')})}catch(x){tmsg(T.clave.msg)}}
+ if(d.quitar){if(!confirm('¿Quitar el acceso a Talento a esta empresa?'))return;sb.from('empresa_acceso').update({activo:false}).eq('empresa_id',d.quitar).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Acceso quitado.');if(!r.error)tload()})}
+ if(d.mact)sb.from('mentores').update({activo:d.v==='true'}).eq('id',d.mact).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Mentor actualizado.');if(!r.error)tload()});
+});
+$('tbody').addEventListener('change',function(e){var d=e.target.dataset;
+ if(d.grupo&&T.alu.find(function(a){return a.id===d.grupo&&a.estado==='aprobado'}))sb.from('alumnos').update({grupo_id:e.target.value||null}).eq('id',d.grupo).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Grupo actualizado.')});
+ if(d.int)sb.from('intereses').update({estado:e.target.value}).eq('id',d.int).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Estado guardado.')});
+ if(d.gmen)sb.from('grupos').update({mentor_id:e.target.value||null}).eq('id',d.gmen).then(function(r){tmsg(r.error?'No se guardó: '+r.error.message:'Mentor asignado.');if(!r.error)tload()});
+});
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});$('diag').hidden=b.dataset.tab!=='diag';$('tal').hidden=b.dataset.tab!=='tal';if(b.dataset.tab==='tal'){T.clave=null;tload()}}});
+document.querySelectorAll('.stab').forEach(function(b){b.onclick=function(){T.st=b.dataset.st;if(T.st!=='emp')T.clave=null;trender()}});
+$('treload').onclick=tload;
 sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_IN')start()});
 start();
 })();

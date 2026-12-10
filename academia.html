@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia Conumano · Crea tu gafete</title>
+<meta name="description" content="Registro de alumnos de Academia Conumano: crea tu gafete de talento y conecta con empresas aliadas.">
+<link rel="icon" type="image/png" href="isotipo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="talento.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="talento.js"></script>
+</head>
+<body>
+<header class="top"><a href="/"><img src="isotipo.png" alt="Conumano"></a><span class="t">Academia Conumano</span><span class="sp"></span><a class="lnk" href="/talento">Soy empresa</a></header>
+<main>
+ <div class="col fade" id="s-hi">
+  <span class="k">Academia Conumano</span>
+  <h2>Crea tu gafete de talento.</h2>
+  <p class="lead">Tus mentores califican tus 6 habilidades y las empresas aliadas pueden conocerte. Tu teléfono y tu correo nunca se muestran.</p>
+  <button class="btn" data-go="s-datos">Comenzar</button>
+  <p class="note">Para alumnos inscritos en la Academia. Conumano confirma tu registro antes de mostrar tu gafete.</p>
+ </div>
+
+ <form class="col fade" id="s-datos" hidden novalidate>
+  <span class="k">Paso 1 de 2 · Tus datos</span>
+  <h2>Cuéntanos de ti.</h2>
+  <div class="f2"><label class="f">Nombre completo<input name="nombre" required autocomplete="name"></label><label class="f">Fecha de nacimiento<input name="nacimiento" type="date" required></label></div>
+  <div class="f2"><label class="f">Carrera<input name="carrera" required></label><label class="f">Universidad o escuela<input name="universidad" required></label></div>
+  <div class="f2"><label class="f">Ciudad<input name="ciudad" required></label><label class="f">Promedio (0 a 10)<input name="promedio" inputmode="decimal" placeholder="9.2"></label></div>
+  <div class="f2"><label class="f">WhatsApp<input name="whatsapp" type="tel" inputmode="tel" required autocomplete="tel"></label><label class="f">Correo<input name="correo" type="email" required autocomplete="email"></label></div>
+  <label class="f">Currículum en PDF (opcional, máximo 5 MB)<input name="cv" type="file" accept="application/pdf"></label>
+  <p class="note">Tu WhatsApp, tu correo y tu currículum solo los ve Conumano.</p>
+  <p class="msg" id="m-datos" role="status"></p>
+  <button class="btn" type="submit">Siguiente</button>
+ </form>
+
+ <div class="col fade" id="s-permiso" hidden>
+  <span class="k">Paso 2 de 2 · Permiso</span>
+  <h2>Tú decides quién te ve.</h2>
+  <label class="chk"><input type="checkbox" id="p1"> Acepto que las empresas afiliadas a Conumano vean mi gafete: nombre, carrera, universidad, ciudad, promedio, habilidades y proyecto final.</label>
+  <label class="chk"><input type="checkbox" id="p2"> Leí el <a href="/privacidad" target="_blank" rel="noopener">aviso de privacidad</a>.</label>
+  <div class="box">Las empresas <b>no ven</b> tu teléfono ni tu correo. Si una empresa se interesa en ti, Conumano te contacta primero. Puedes ocultar tu gafete cuando quieras. Solo se muestran gafetes de mayores de 18 años.</div>
+  <p class="msg" id="m-permiso" role="status"></p>
+  <button class="btn" id="b-crear" disabled>Crear mi gafete</button>
+  <button class="btn ghost" data-go="s-datos">Atrás</button>
+ </div>
+
+ <div class="col fade" id="s-listo" hidden>
+  <div class="ok" aria-hidden="true">✓</div>
+  <span class="k">Registro terminado</span>
+  <h2>Tu gafete está creado.</h2>
+  <p class="lead">Conumano confirma tu inscripción y después tu gafete aparece para las empresas aliadas.</p>
+  <div class="box t"><b>Guarda este enlace.</b> Es tu acceso para ver tu gafete, escribir tu proyecto final u ocultarte.</div>
+  <p class="linkbox" id="l-gafete"></p>
+  <button class="btn t" id="b-copy">Copiar mi enlace</button>
+  <a class="btn ghost" id="b-ver" href="#">Ver mi gafete</a>
+ </div>
+</main>
+<script>
+(function(){
+var sb=TC.client(),D={};
+function $(i){return document.getElementById(i)}
+function go(id){['s-hi','s-datos','s-permiso','s-listo'].forEach(function(k){$(k).hidden=k!==id});window.scrollTo(0,0)}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
+$('s-datos').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('m-datos');m.textContent='';
+ var req=['nombre','nacimiento','carrera','universidad','ciudad','whatsapp','correo'];
+ for(var i=0;i<req.length;i++){if(!f[req[i]].value.trim()){m.textContent='Completa todos tus datos.';f[req[i]].focus();return}}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo.value.trim())){m.textContent='Revisa tu correo.';f.correo.focus();return}
+ var p=f.promedio.value.trim().replace(',','.');if(p&&(isNaN(+p)||+p<0||+p>10)){m.textContent='El promedio va de 0 a 10.';f.promedio.focus();return}
+ var cv=f.cv.files[0];if(cv&&(cv.type!=='application/pdf'||cv.size>5242880)){m.textContent='El currículum debe ser PDF de máximo 5 MB.';return}
+ D={p_nombre:f.nombre.value.trim(),p_nacimiento:f.nacimiento.value,p_carrera:f.carrera.value.trim(),p_universidad:f.universidad.value.trim(),p_ciudad:f.ciudad.value.trim(),p_promedio:p?+p:null,p_whatsapp:f.whatsapp.value.trim(),p_correo:f.correo.value.trim(),p_cv_path:null,p_permiso:false};D._cv=cv||null;
+ go('s-permiso')});
+function chk(){$('b-crear').disabled=!($('p1').checked&&$('p2').checked)}
+$('p1').onchange=chk;$('p2').onchange=chk;
+function uuid(){return (crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}))}
+$('b-crear').onclick=function(){var b=this,m=$('m-permiso');m.textContent='';b.disabled=true;b.textContent='Creando…';
+ var up=Promise.resolve(null);
+ if(D._cv){var path=uuid()+'.pdf';up=sb.storage.from('cv').upload(path,D._cv,{contentType:'application/pdf'}).then(function(r){if(r.error)throw new Error('cv');return path})}
+ up.then(function(path){var args=Object.assign({},D);delete args._cv;args.p_cv_path=path;args.p_permiso=true;return sb.rpc('registrar_alumno',args)})
+ .then(function(r){if(r.error)throw r.error;var url=location.origin+'/gafete?t='+r.data;$('l-gafete').textContent=url;$('b-ver').href=url;
+   try{localStorage.setItem('conumano_gafete',url)}catch(x){}go('s-listo')})
+ .catch(function(err){m.textContent=err&&err.message==='cv'?'No se pudo subir tu currículum. Intenta sin él o con otro PDF.':/Fecha/.test(err&&err.message)?'Revisa tu fecha de nacimiento.':'No pudimos crear tu gafete. Revisa tu conexión e inténtalo de nuevo.'})
+ .then(function(){b.textContent='Crear mi gafete';chk()})};
+$('b-copy').onclick=function(){TC.copy($('l-gafete').textContent,'Enlace copiado')};
+})();
+</script>
+</body>
+</html>

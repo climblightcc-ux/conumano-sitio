@@ -5,7 +5,7 @@
 <meta name="description" content="Conumano: educación organizacional. Diagnóstico gratis de cultura de trabajo para empresas en el norte de México.">
 <link rel="icon" type="image/png" href="/isotipo.png">
 <title>Conumano</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@300;400;500;600;700&display=swap">
 <style>
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--soft:#F4F7F7;--fg:#0E1213;--muted:#5C6668;--line:#E3E7E8;--brand:#30AAB2;--accent:#16808A;--accent-fg:#FFFFFF;--accent-soft:#E6F4F5;--radius:16px;color-scheme:light}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 'DM Sans',system-ui,sans-serif;margin:0;padding-inline:16px;padding-block:0 56px}
 .wrap{max-width:1040px;margin-inline:auto}
-h1,h2,h3,h4{font-family:'Jost','DM Sans',system-ui,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1,h2,h3,h4{font-family:'Manrope','DM Sans',system-ui,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
 p,li{max-width:66ch;margin:0}
 a{color:var(--accent);text-underline-offset:3px}
 /* header */
@@ -25,7 +25,7 @@ nav a{flex:none;text-decoration:none;color:var(--fg);font-weight:500;font-size:.
 nav a:hover{background:var(--soft)}
 nav a[aria-current="page"]{background:var(--fg);color:#fff}
 .view{display:flex;flex-direction:column;gap:56px;padding-top:48px}
-.eyebrow{font-family:'Jost',sans-serif;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.eyebrow{font-family:'Manrope',sans-serif;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500}
 .lead{font-size:1.15rem;color:var(--muted)}
 .rule{width:56px;height:4px;border-radius:2px;background:var(--brand)}
 section.part{display:flex;flex-direction:column;gap:16px}
@@ -50,11 +50,11 @@ section.part>h2{font-size:clamp(1.7rem,4.5vw,2.4rem)}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--surface)}
 .card h3{font-size:1.3rem;font-weight:500}
-.card .n{font-family:'Jost',sans-serif;font-size:2rem;font-weight:300;color:var(--accent);line-height:1}
+.card .n{font-family:'Manrope',sans-serif;font-size:2rem;font-weight:300;color:var(--accent);line-height:1}
 .card.dark{background:var(--fg);color:#fff;border-color:var(--fg)}
 .card.dark .lead,.card.dark p{color:#C9D1D2}
 .card.dark .eyebrow{color:var(--brand)}
-.quote{font-family:'Jost',sans-serif;font-weight:300;font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.3;border-left:4px solid var(--brand);padding-left:20px;max-width:30ch}
+.quote{font-family:'Manrope',sans-serif;font-weight:300;font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.3;border-left:4px solid var(--brand);padding-left:20px;max-width:30ch}
 /* forms */
 .formcard{border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:22px;min-width:0}
 .formhead{display:flex;flex-direction:column;gap:8px}
@@ -66,7 +66,7 @@ input,select,textarea{font:inherit;font-weight:400;color:var(--fg);background:#f
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 fieldset{border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:0;min-width:0;display:flex;flex-direction:column;gap:16px}
-legend{font-family:'Jost',sans-serif;font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding:0 10px 0 0}
+legend{font-family:'Manrope',sans-serif;font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding:0 10px 0 0}
 .q{display:flex;flex-direction:column;gap:8px}
 .lk{display:grid;grid-template-columns:repeat(5,minmax(0,56px));gap:8px}
 .lk label{position:relative;display:flex;align-items:center;justify-content:center;height:44px;border:1px solid #CFD6D7;border-radius:10px;cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums}
@@ -118,6 +118,71 @@ footer img{height:26px;width:auto}
  nav a{padding:8px 14px;font-size:.9rem}
  .view{padding-top:32px;gap:44px}
 }
+.tal-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0}
+.tal-cta div{display:flex;flex-direction:column;gap:4px;max-width:46ch}
+.tal-cta span{color:var(--muted);font-size:.95rem;line-height:1.6}
+/* diagnóstico guiado */
+.wz{max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column}
+#v-diagnostico{padding-top:24px}
+.wz-top{display:flex;align-items:center;gap:14px;min-height:40px;margin-bottom:8px}
+.wz-back{background:none!important;color:var(--muted)!important;padding:8px 0!important;font-weight:500!important;font-size:.95rem!important;visibility:hidden;border-radius:8px!important}
+.wz-back.on{visibility:visible}
+.wz-bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.wz-bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:9px;transition:width .4s ease}
+.wz-n{font-size:.8rem;color:var(--muted);min-width:68px;text-align:right}
+.wz-s{display:none;flex-direction:column;gap:22px;min-height:min(560px,calc(100svh - 220px));padding-bottom:12px}
+.wz-s.on{display:flex;animation:wzIn .35s ease both}
+.wz-s.on.bk{animation-name:wzInB}
+@keyframes wzIn{from{opacity:0;transform:translateX(28px)}}
+@keyframes wzInB{from{opacity:0;transform:translateX(-28px)}}
+@media (prefers-reduced-motion:reduce){.wz-s.on{animation:none}}
+.wz-k{font-family:'Manrope',sans-serif;font-size:.78rem;letter-spacing:.14em;margin-bottom:-8px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.wz-s h2{font-size:clamp(1.6rem,5.2vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;max-width:22ch}
+.wz-lead{font-size:1.05rem;line-height:1.7;color:#4a5355;max-width:38ch}
+.wz-list{display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.wz-list div{display:flex;align-items:center;gap:16px;font-size:1rem;line-height:1.5}
+.wz-list span{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:'Manrope',sans-serif;font-weight:700;flex:none}
+.wz-grow{flex:1 0 8px}
+.wz-btn{width:100%;justify-content:center;height:56px;border-radius:14px!important;font-size:1.05rem!important}
+.wz-btn.ghost{background:#fff;color:var(--fg);box-shadow:inset 0 0 0 1.5px #CFD6D7}
+.wz-btn.ghost+.wz-btn,.wz-btn+.wz-btn{margin-top:-10px}
+.wz-note{font-size:.88rem;line-height:1.6;color:var(--muted);text-align:center;max-width:none;margin-top:-8px}
+.wz-note.wz-sec{text-align:left}
+.wz-links{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:4px;font-size:.9rem;max-width:none}
+.wz-q{font-family:'Manrope',sans-serif;font-size:clamp(1.35rem,4.4vw,1.8rem);line-height:1.4;font-weight:600;letter-spacing:-.01em;margin:0 0 10px;max-width:26ch}
+.wz-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.wz-opts label{position:relative;height:64px;border:1.5px solid var(--line);border-radius:14px;display:grid;place-items:center;font-family:'Manrope',sans-serif;font-size:1.4rem;font-weight:700;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.wz-opts label:hover{border-color:var(--brand)}
+.wz-opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.wz-opts label:has(input:checked){background:var(--brand);border-color:var(--brand);color:#fff;transform:scale(1.05)}
+.wz-opts label:has(input:focus-visible){outline:2px solid var(--fg);outline-offset:2px}
+.wz-scale{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.wz-f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wz-grp{display:flex;flex-direction:column;gap:18px}
+.wz-f2{row-gap:18px}
+.wz-s label.f{gap:8px}
+.wz-s label.f input{height:50px;border-radius:12px;font-size:1rem}
+.wz-s label.f input[type=file]{height:auto;padding:10px}
+.wz-pills{display:flex;flex-wrap:wrap;gap:8px}
+.wz-pills span{font-size:.82rem;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:99px;font-weight:500}
+.wz-code-l{font-size:.98rem}
+.wz-share{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.wz-share blockquote{line-height:1.65;padding:16px 18px;white-space:pre-line;overflow-wrap:anywhere}
+.wz-codebox{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:14px;padding:18px 20px;max-width:420px}
+.wz-codebox .code{align-self:flex-start;font-size:1.3rem;background:#fff}
+.wz-close{font-weight:700;font-size:1.05rem;padding:14px 18px;border-radius:12px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.wz-end{justify-content:flex-start}
+.wz-share .qrbox img{width:160px;height:160px}
+.wz-linkbox{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:14px 16px;font-size:.92rem;max-width:none}
+.wz-ok{width:76px;height:76px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:2.2rem;font-weight:700;margin-top:18px}
+@media (max-width:760px){
+ #v-diagnostico{padding-top:12px}
+ .wz-share{grid-template-columns:1fr;justify-items:center}
+ .wz-share blockquote{font-size:.9rem}
+ .wz-opts{gap:8px}.wz-opts label{height:60px}
+ .wz-f2{grid-template-columns:1fr}
+ .wz-f2:first-of-type{grid-template-columns:1fr 1fr}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
@@ -131,6 +196,7 @@ footer img{height:26px;width:auto}
     <a href="#conumano" data-v="conumano">Conumano</a>
     <a href="#diagnostico" data-v="diagnostico">Diagnóstico para empresas</a>
     <a href="#afiliadas" data-v="afiliadas">Empresas afiliadas</a>
+    <a href="/academia">Academia</a>
   </nav>
 </header>
 
@@ -188,78 +254,147 @@ footer img{height:26px;width:auto}
 
 <!-- DIAGNOSTICO -->
 <div class="view" id="v-diagnostico" hidden>
-  <section class="part">
-    <h2>Diagnóstico para tu empresa</h2>
-    <p class="lead">Conoce la salud de la cultura laboral en 5 minutos.</p>
-    <ol class="steps-intro"><li>Contesta estas 5 preguntas.</li><li>Comparte la encuesta con tu equipo de trabajo para cruzar los resultados.</li><li>Recibe el resultado en tu WhatsApp.</li></ol>
-  </section>
+ <div class="wz" id="wz">
+  <div class="wz-top"><button type="button" class="wz-back" id="wz-back">← Atrás</button><div class="wz-bar" aria-hidden="true"><i id="wz-fill"></i></div><span class="wz-n" id="wz-n"></span></div>
 
-  <form class="formcard" id="f-reg" name="registro" method="POST" enctype="multipart/form-data" novalidate>
-    <input type="hidden" name="form-name" value="registro"><input type="hidden" name="codigo_empresa" id="r-code"><p hidden><label>No llenar <input name="bot-field"></label></p>
-    <div class="formhead"><span class="step">1</span><h3>Formulario para dueños, gerentes y líderes</h3></div>
-    <div class="note">Si eres dueño, gerente o líder de tu empresa, contesta con sinceridad. Considera responder de acuerdo a la situación actual de tu empresa.</div>
-    <fieldset><legend>Tus datos</legend>
-      <div class="fields">
-        <label class="f">Nombre<input name="nombre" required autocomplete="name"></label>
-        <label class="f">Puesto<input name="puesto" required></label>
-        <label class="f">Correo<input name="correo" type="email" required autocomplete="email"></label>
-        <label class="f">WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" required></label>
-      </div>
-    </fieldset>
-    <fieldset id="r-empfs"><legend>Tu empresa</legend>
-      <div class="fields">
-        <label class="f">Nombre de la empresa<input name="empresa" id="r-emp" required></label>
-        <label class="f">Ciudad<input name="ciudad" required></label>
-        <label class="f">Número de empleados<input name="empleados" id="r-n" type="number" min="1" inputmode="numeric" required></label>
-      </div>
-      <label class="f">Logotipo de tu empresa (opcional)<input name="logo" type="file" accept="image/*"></label>
-      <label class="check"><input type="checkbox" name="mostrar_logo"> Pueden mostrar mi logo en empresas afiliadas.</label>
-    </fieldset>
-    <fieldset id="r-qs">
-      <p>Contesta estas 5 preguntas eligiendo del 1 al 5: <b>1</b> si estás en desacuerdo, <b>3</b> si es a medias y <b>5</b> si estás de acuerdo.</p>
-    </fieldset>
+  <form id="f-reg" name="registro" method="POST" enctype="multipart/form-data" novalidate>
+   <input type="hidden" name="form-name" value="registro"><input type="hidden" name="codigo_empresa" id="r-code"><p hidden><label>No llenar <input name="bot-field"></label></p>
+
+   <div class="wz-s" id="L-hi">
+    <span class="wz-k">Diagnóstico para tu empresa</span>
+    <h2>Conoce la salud de la cultura laboral en 5 minutos.</h2>
+    <div class="wz-list"><div><span>1</span>Tú contestas 5 preguntas</div><div><span>2</span>Tu equipo contesta en anónimo</div><div><span>3</span>Recibes el resultado por WhatsApp</div></div>
+    <div class="wz-grow"></div>
+    <button type="button" class="wz-btn" data-next>Comenzar</button>
+    <p class="wz-note">Si eres dueño, gerente o líder, empieza aquí.</p>
+    <p class="wz-links"><a href="#" data-flow="team">Me compartieron la encuesta de mi empresa</a><a href="#" data-flow="qr">Ya registré mi empresa: ver mi QR</a></p>
+   </div>
+
+   <div class="wz-s" id="L-how">
+    <span class="wz-k">Antes de empezar</span>
+    <h2>Contesta con sinceridad.</h2>
+    <p class="wz-lead">Responde según la situación actual de tu empresa, no como te gustaría que fuera.</p>
+    <div class="wz-list"><div><span>1</span>En desacuerdo</div><div><span>3</span>A medias</div><div><span>5</span>De acuerdo</div></div>
+    <div class="wz-grow"></div>
+    <button type="button" class="wz-btn" data-next>Entendido</button>
+   </div>
+
+   <div id="L-qs"></div>
+
+   <div class="wz-s" id="L-data">
+    <span class="wz-k" id="ld-k">Último paso</span>
+    <h2 id="ld-h">Regístrate y recibe un diagnóstico de la cultura de trabajo.</h2>
+    <p class="wz-lead" id="ld-x" hidden></p>
+    <div class="wz-f2">
+     <label class="f">Tu nombre<input name="nombre" required autocomplete="name"></label>
+     <label class="f">Tu puesto<input name="puesto" required></label>
+    </div>
+    <label class="f"><span id="lb-wa">WhatsApp</span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <label class="f"><span id="lb-co">Correo</span><input name="correo" type="email" required autocomplete="email"></label>
+    <div id="r-empfs" class="wz-grp">
+     <label class="f">Nombre de la empresa<input name="empresa" id="r-emp" required></label>
+     <div class="wz-f2">
+      <label class="f">Ciudad<input name="ciudad" required></label>
+      <label class="f">Número de empleados<input name="empleados" id="r-n" type="number" min="1" inputmode="numeric" required></label>
+     </div>
+     <label class="f">Logotipo de tu empresa (opcional)<input name="logo" type="file" accept="image/*"></label>
+     <label class="check"><input type="checkbox" name="mostrar_logo"> Pueden mostrar mi logo en empresas afiliadas.</label>
+    </div>
+    <p class="wz-note wz-sec" id="ld-priv" hidden>Solo Conumano ve tu nombre. Tu empresa ve el promedio de los líderes.</p>
     <div id="r-msg" class="msg err" role="status"></div>
-    <div><button type="submit" class="blue">Enviar y obtener mi código</button></div>
+    <div class="wz-grow"></div>
+    <button type="submit" class="wz-btn" id="ld-btn">Ver mi código</button>
+   </div>
   </form>
 
-  <div class="result" id="res" hidden>
-    <div class="formhead"><span class="eyebrow">Listo</span><h3 id="res-title">Ahora invita a tu equipo</h3></div>
-    <p>Tu código: <span class="code" id="res-code"></span></p>
-    <p>Comparte el enlace con <b>al menos 10 colaboradores</b>. Cuando contesten, verás tu resultado y el de tu equipo juntos.</p>
-    <p><b>¿Hay más líderes o gerentes en tu empresa?</b> Envíales este enlace para que también contesten. Sus respuestas se suman al resultado de los líderes.</p>
-    <p><span class="mono" id="res-lid"></span> <button type="button" class="blue" id="res-lid-copy" style="padding:7px 14px;font-size:.85rem">Copiar</button></p>
-    <p class="small" id="res-save" role="status"></p>
+  <div class="wz-s" id="S-share">
+   <span class="wz-k" id="sh-k">Listo</span>
+   <h2>Ahora comparte con tu equipo.</h2>
+   <div class="wz-pills"><span>Anónimo</span><span>Mínimo 10 personas</span><span id="sh-cierre">Cierra en 7 días</span></div>
+   <span id="res-code" hidden></span>
+   <div class="wz-share">
+    <div class="qrbox" id="qr-img"></div>
+    <blockquote id="qr-msg"></blockquote>
+   </div>
+   <p class="small mono" id="qr-link" hidden></p>
+   <div class="wz-grow"></div>
+   <button type="button" class="wz-btn blue" id="qr-copy">Copiar mensaje para WhatsApp</button>
+   <button type="button" class="wz-btn ghost" data-next>Siguiente</button>
   </div>
 
-  <section class="formcard" id="qr">
-    <div class="formhead"><span class="step">2</span><h3>Invita a tu equipo</h3><p class="small">Anónimo, desde su celular.</p></div>
-    <form id="f-qr" class="fields" novalidate>
-      <label class="f">Código de empresa<input id="qr-code" required placeholder="Lo recibes en el paso 1"></label>
-      <div style="align-self:end"><button type="submit">Generar QR</button></div>
-    </form>
-    <div id="qr-out" class="qrwrap" hidden>
-      <div class="qrbox" id="qr-img"></div>
-      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-        <p><b>Enlace:</b> <span class="mono" id="qr-link"></span></p>
-        <div><button type="button" class="blue" id="qr-copy" style="padding:9px 18px;font-size:.9rem">Copiar enlace</button> <span class="small" id="qr-copied"></span></div>
-        <p><b>Mensaje para tu equipo:</b></p>
-        <blockquote id="qr-msg"></blockquote>
-      </div>
-    </div>
-  </section>
+  <div class="wz-s" id="S-lid">
+   <span class="wz-k">Opcional</span>
+   <h2>¿Hay más líderes en tu empresa?</h2>
+   <p class="wz-lead">Envíales este enlace. Sus respuestas se promedian con las tuyas.</p>
+   <p class="wz-linkbox mono" id="res-lid"></p>
+   <div class="wz-grow"></div>
+   <button type="button" class="wz-btn blue" id="res-lid-copy">Copiar enlace</button>
+   <button type="button" class="wz-btn ghost" data-next>Saltar este paso</button>
+  </div>
 
-  <form class="formcard" id="f-emp" name="encuesta" method="POST" novalidate>
-    <input type="hidden" name="form-name" value="encuesta"><p hidden><label>No llenar <input name="bot-field"></label></p>
-    <div class="formhead"><span class="step">3</span><h3>Formulario para colaboradores</h3><p class="small">Contesta pensando en los últimos 3 meses.</p></div>
-    <div class="note">Todas las respuestas son anónimas. Tu empresa solo ve el resultado del grupo.</div>
-    <div class="fields">
-      <label class="f">Código de empresa<input name="empresa_codigo" id="e-code" required></label>
-    </div>
-    <p>Contesta estas 5 preguntas eligiendo del 1 al 5: <b>1</b> si estás en desacuerdo, <b>3</b> si es a medias y <b>5</b> si estás de acuerdo.</p>
-    <div id="e-qs" style="display:flex;flex-direction:column;gap:18px"></div>
-    <div id="e-msg" class="msg" role="status"></div>
-    <div><button type="submit" class="blue">Enviar mis respuestas</button></div>
+  <div class="wz-s" id="S-done">
+   <div class="wz-ok" aria-hidden="true">✓</div>
+   <span class="wz-k">Registro terminado</span>
+   <h2>Tu parte está lista.</h2>
+   <p class="wz-lead">Ahora solo falta que contesten tus colaboradores. Cuando sean 10, te enviamos tu resultado por WhatsApp.</p>
+   <div class="wz-codebox"><span class="small">Código de tu empresa</span><span class="code" id="dn-code"></span><span class="small">Guárdalo. Solo sirve para volver a ver tu QR si pierdes el enlace.</span></div>
+   <p class="small" id="res-save" role="status"></p>
+   <div class="wz-grow"></div>
+   <button type="button" class="wz-btn ghost" data-jump="S-share">Ver de nuevo mi QR</button>
+  </div>
+
+  <div class="wz-s" id="Q-code">
+   <span class="wz-k">Tu QR</span>
+   <h2>Escribe el código de tu empresa.</h2>
+   <p class="wz-lead">Lo recibiste al registrar tu empresa.</p>
+   <form id="f-qr" novalidate><label class="f">Código de empresa<input id="qr-code" required placeholder="EMPRESA-1234" autocapitalize="characters"></label></form>
+   <div class="wz-grow"></div>
+   <button type="submit" form="f-qr" class="wz-btn">Ver mi QR</button>
+  </div>
+
+  <form id="f-emp" name="encuesta" method="POST" novalidate>
+   <input type="hidden" name="form-name" value="encuesta"><p hidden><label>No llenar <input name="bot-field"></label></p>
+   <div class="wz-s" id="E-hi">
+    <span class="wz-k" id="eh-k">Encuesta de equipo</span>
+    <h2>Tu opinión es anónima.</h2>
+    <p class="wz-lead">Son 5 preguntas y toma 2 minutos. Nadie sabrá qué contestaste. Piensa en los últimos 3 meses.</p>
+    <div class="wz-list"><div><span>1</span>En desacuerdo</div><div><span>3</span>A medias</div><div><span>5</span>De acuerdo</div></div>
+    <div class="wz-grow"></div>
+    <button type="button" class="wz-btn" data-next>Comenzar</button>
+    <p class="wz-note" id="eh-cierre"></p>
+   </div>
+   <div class="wz-s" id="E-code">
+    <span class="wz-k">Encuesta de equipo</span>
+    <h2>¿Cuál es el código de tu empresa?</h2>
+    <p class="wz-lead">Viene en el mensaje que te compartieron.</p>
+    <label class="f">Código de empresa<input name="empresa_codigo" id="e-code" required placeholder="EMPRESA-1234" autocapitalize="characters"></label>
+    <div id="ec-msg" class="msg err" role="status"></div>
+    <div class="wz-grow"></div>
+    <button type="button" class="wz-btn" id="ec-btn">Continuar</button>
+   </div>
+   <div id="E-qs"></div>
+   <div class="wz-s" id="E-send">
+    <h2 id="es-h">Enviando tus respuestas…</h2>
+    <div id="e-msg" class="msg err" role="status"></div>
+    <div class="wz-grow"></div>
+    <button type="button" class="wz-btn" id="es-retry" hidden>Intentar de nuevo</button>
+   </div>
   </form>
+
+  <div class="wz-s wz-end" id="T-done">
+   <div class="wz-ok" aria-hidden="true">✓</div>
+   <span class="wz-k">Encuesta terminada</span>
+   <h2>¡Gracias! Aquí termina la encuesta.</h2>
+   <p class="wz-lead" id="td-p">Tus respuestas se enviaron de forma anónima.</p>
+   <p class="wz-close">Ya puedes cerrar esta página.</p>
+  </div>
+
+  <div class="wz-s wz-end" id="E-closed">
+   <span class="wz-k">Encuesta cerrada</span>
+   <h2>Esta encuesta ya cerró.</h2>
+   <p class="wz-lead">Gracias por tu interés. El plazo para contestar terminó.</p>
+  </div>
+ </div>
 </div>
 
 <!-- AFILIADAS -->
@@ -271,6 +406,8 @@ footer img{height:26px;width:auto}
   </section>
   <section class="logos" id="logos" aria-label="Logotipos de empresas afiliadas"></section>
   <p class="small">Mostramos el logotipo solo de las empresas que lo autorizan en su registro.</p>
+  <div class="tal-cta"><div><b>¿Eres empresa afiliada?</b><span>Conoce el talento de la Academia Conumano con tu código y tu clave de acceso.</span></div><a class="btn" href="/talento">Ver talento</a></div>
+  <div class="tal-cta"><div><b>¿Eres alumno de la Academia?</b><span>Crea tu gafete para que las empresas afiliadas te conozcan.</span></div><a class="btn alt" href="/academia">Crear mi gafete</a></div>
 
   <form class="formcard" id="f-apl" name="aplicacion" method="POST" enctype="multipart/form-data" novalidate>
     <input type="hidden" name="form-name" value="aplicacion"><p hidden><label>No llenar <input name="bot-field"></label></p>
@@ -314,67 +451,112 @@ var VIEWS=['conumano','diagnostico','afiliadas'];
 function route(){var h=(location.hash||'#conumano').slice(1),v=VIEWS.indexOf(h)>=0?h:(h==='qr'?'diagnostico':'conumano');
  VIEWS.forEach(function(k){$('#v-'+k).hidden=k!==v});
  document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.v===v){a.setAttribute('aria-current','page');var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});
- if(h==='qr'){setTimeout(function(){$('#qr').scrollIntoView()},30)}else window.scrollTo(0,0)}
+ window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-function lk(name){var w=el('div','q');var g=el('div','lk');for(var i=1;i<=5;i++){var l=el('label');var r=el('input');r.type='radio';r.name=name;r.value=i;r.setAttribute('aria-label',i);l.appendChild(r);l.appendChild(document.createTextNode(i));g.appendChild(l)}return g}
-function scaleLegend(){var s=el('div','scale');s.appendChild(el('span',null,'En desacuerdo'));s.appendChild(el('span',null,'De acuerdo'));return s}
-/* diagnóstico del líder */
+/* ===== Diagnóstico guiado ===== */
 var LQ=[['DIA-01','Claridad','Cada persona de mi equipo tiene metas claras para la semana y el mes.'],['IDE-01','Identidad','Compartimos con el equipo la visión de la empresa y los objetivos que logramos.'],['COM-01','Comunicación','Los socios, gerentes y líderes recibimos retroalimentación de nuestro equipo.'],['COL-01','Colaboración','Conozco las metas personales de mis colaboradores.'],['SOS-01','Sostenibilidad','Realizamos dinámicas y eventos para fortalecer las relaciones entre colaboradores.']];
-var rq=$('#r-qs');LQ.forEach(function(q,i){var d=el('div','q');d.appendChild(el('p',null,(i+1)+'. '+q[2]));d.appendChild(lk('l_'+q[0]));if(i===0)d.appendChild(scaleLegend());rq.appendChild(d)});
-var ACT={'Claridad':'Esta semana, escribe con cada persona las 3 cosas por las que se mide su trabajo.','Identidad':'En tu próxima junta, explica en 2 minutos para qué existe la empresa y pide a cada quien un ejemplo de cuándo lo vivió.','Comunicación':'Esta semana, pide a cada persona un problema que no se ha dicho y agradece cada respuesta, aunque incomode.','Colaboración':'Este viernes reconoce a una persona frente al equipo, con su nombre y el motivo concreto.','Sostenibilidad':'Agenda este mes una conversación uno a uno de 20 minutos con cada persona sobre cómo quiere crecer.'};
-function mkCode(name){var b=(name||'EMPRESA').normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,6)||'EMP';return b+'-'+String(Math.floor(1000+Math.random()*9000))}
+var EQ=[['DIA-01','Claridad','Sé qué se espera de mí.'],['IDE-01','Identidad','Conozco la visión de la empresa y los objetivos que hemos logrado.'],['COM-01','Comunicación','Puedo platicar con mis líderes de los problemas del trabajo con confianza.'],['COL-01','Colaboración','Mis líderes conocen mis metas personales.'],['SOS-01','Sostenibilidad','Me siento cómodo en mi trabajo y me tratan bien.']];
+function qStep(id,pre,q,i){var s=el('div','wz-s');s.id=id;
+ s.appendChild(el('span','wz-k',q[1]+' · '+(i+1)+' de 5'));s.appendChild(el('p','wz-q',q[2]));
+ var g=el('div','wz-opts');g.setAttribute('role','radiogroup');g.setAttribute('aria-label',q[2]);
+ for(var n=1;n<=5;n++){var l=el('label');var r=el('input');r.type='radio';r.name=pre+q[0];r.value=n;r.setAttribute('aria-label',n);l.appendChild(r);l.appendChild(document.createTextNode(n));g.appendChild(l)}
+ s.appendChild(g);var sc=el('div','wz-scale');['En desacuerdo','A medias','De acuerdo'].forEach(function(t){sc.appendChild(el('span',null,t))});s.appendChild(sc);
+ s.appendChild(el('div','wz-grow'));s.appendChild(el('p','wz-note','Elige un número y avanzas solo.'));return s}
+LQ.forEach(function(q,i){$('#L-qs').appendChild(qStep('L-q'+i,'l_',q,i))});
+EQ.forEach(function(q,i){$('#E-qs').appendChild(qStep('E-q'+i,'e_',q,i))});
+var LQIDS=LQ.map(function(q,i){return 'L-q'+i}),EQIDS=EQ.map(function(q,i){return 'E-q'+i});
+var FLOW=[],POS=0,NOBACK={'S-done':1,'T-done':1,'E-send':1,'E-closed':1},REG=false;
+function flows(name){
+ if(name==='lider')return ['L-hi','L-how'].concat(LQIDS,['L-data','S-share','S-lid','S-done']);
+ if(name==='extra')return ['L-hi','L-how'].concat(LQIDS,['L-data','T-done']);
+ if(name==='team')return ['E-hi'].concat($('#e-code').value.trim()?[]:['E-code'],EQIDS,['E-send','T-done']);
+ if(name==='qr')return ['Q-code','S-share','S-lid','S-done'];
+ return ['E-closed']}
+function show(i,dir){POS=i;var id=FLOW[i];
+ document.querySelectorAll('#wz .wz-s').forEach(function(s){s.classList.remove('on','bk')});
+ var s=document.getElementById(id);s.classList.add('on');if(dir<0)s.classList.add('bk');
+ var n=FLOW.length,single=n<2;$('#wz-fill').style.width=(single?100:((i+1)/n*100))+'%';
+ var fin=id==='T-done'||id==='S-done';$('#wz-n').textContent=single?'':(fin?'Terminado':'Paso '+(i+1)+' de '+n);
+ var nb=i===0||NOBACK[id]||(REG&&id==='S-share'&&FLOW[i-1]==='L-data');$('#wz-back').classList.toggle('on',!nb);
+ var y=$('#wz').getBoundingClientRect().top+scrollY-90;if(scrollY>y)window.scrollTo(0,Math.max(0,y));
+ if(dir!==0){var f=s.querySelector('input:checked')||null;if(!f){var t=s.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio])');if(t&&matchMedia('(min-width:761px)').matches)setTimeout(function(){t.focus()},60)}}}
+function start(name){FLOW=flows(name);show(0,0)}
+function go(d){var n=POS+d;if(n>=0&&n<FLOW.length)show(n,d)}
+function jump(id){var i=FLOW.indexOf(id);if(i>=0)show(i,-1)}
+$('#wz-back').addEventListener('click',function(){go(-1)});
+$('#wz').addEventListener('click',function(e){var t=e.target.closest('[data-next],[data-flow],[data-jump]');if(!t)return;
+ if(t.hasAttribute('data-next')){e.preventDefault();go(1)}
+ else if(t.hasAttribute('data-flow')){e.preventDefault();start(t.dataset.flow)}
+ else if(t.hasAttribute('data-jump')){e.preventDefault();jump(t.dataset.jump)}});
+$('#wz').addEventListener('click',function(e){var t=e.target;if(t.type!=='radio')return;
+ var id=FLOW[POS];setTimeout(function(){if(FLOW[POS]!==id)return;
+  if(id==='E-q4'){go(1);sendTeam()}else go(1)},380)});
+/* registro del líder */
+function firstMissing(f,pre,ids,Q){for(var i=0;i<Q.length;i++){if(!f.querySelector('input[name="'+pre+Q[i][0]+'"]:checked'))return ids[i]}return null}
 $('#f-reg').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#r-msg');m.textContent='';
- var req=LIDER?['nombre','puesto']:['nombre','puesto','correo','whatsapp','empresa','ciudad','empleados'];for(var i=0;i<req.length;i++){if(!f[req[i]].value.trim()){m.textContent='Completa tus datos y los de tu empresa.';f[req[i]].focus();return}}
- var sc={},miss=0;LQ.forEach(function(q){var v=f.querySelector('input[name="l_'+q[0]+'"]:checked');if(!v){miss++;return}(sc[q[1]]=sc[q[1]]||[]).push(+v.value)});
- if(miss){m.textContent='Faltan '+miss+' preguntas del diagnóstico.';return}
-
- var b=f.querySelector('button[type=submit]');b.disabled=true;m.textContent='Enviando…';
- if(LIDER){rpc('responder_lider',{p_codigo:LIDER,p_nombre:f.nombre.value,p_puesto:f.puesto.value,p_correo:f.correo.value||null,p_whatsapp:f.whatsapp.value||null,p_claridad:val(f,'l_DIA-01'),p_identidad:val(f,'l_IDE-01'),p_comunicacion:val(f,'l_COM-01'),p_colaboracion:val(f,'l_COL-01'),p_sostenibilidad:val(f,'l_SOS-01')}).then(function(){f.innerHTML='<div class="formhead"><h3>¡Gracias!</h3><p class="small">Tus respuestas quedaron guardadas y se suman al resultado de los líderes de tu empresa.</p></div>'},function(err){m.textContent=/cerrada|válido/.test(err.message)?'El código no es válido o el plazo ya cerró.':'No pudimos guardar tus respuestas. Revisa tu conexión e inténtalo de nuevo.';b.disabled=false});return}
- rpc('registrar_empresa',{p_nombre:f.nombre.value,p_puesto:f.puesto.value,p_correo:f.correo.value,p_whatsapp:f.whatsapp.value,p_empresa:f.empresa.value,p_ciudad:f.ciudad.value,p_empleados:+f.empleados.value||null,p_mostrar_logo:!!(f.mostrar_logo&&f.mostrar_logo.checked),p_claridad:val(f,'l_DIA-01'),p_identidad:val(f,'l_IDE-01'),p_comunicacion:val(f,'l_COM-01'),p_colaboracion:val(f,'l_COL-01'),p_sostenibilidad:val(f,'l_SOS-01')}).then(function(r){
-  var code=r.codigo;CIERRE=r.cierre;$('#res-lid').textContent=location.origin+'/lideres?empresa='+encodeURIComponent(code);m.textContent='';$('#res-code').textContent=code;$('#qr-code').value=code;$('#r-code').value=code;
+ var miss=firstMissing(f,'l_',LQIDS,LQ);if(miss){jump(miss);return}
+ var req=LIDER?['nombre','puesto']:['nombre','puesto','whatsapp','correo','empresa','ciudad','empleados'];
+ for(var i=0;i<req.length;i++){if(!f[req[i]].value.trim()){m.textContent=LIDER?'Escribe tu nombre y tu puesto.':'Completa tus datos y los de tu empresa.';f[req[i]].focus();return}}
+ if(!LIDER&&f.correo.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo.value)){m.textContent='Revisa tu correo.';f.correo.focus();return}
+ var b=$('#ld-btn'),bt=b.textContent;b.disabled=true;b.textContent='Enviando…';
+ var sc={p_claridad:val(f,'l_DIA-01'),p_identidad:val(f,'l_IDE-01'),p_comunicacion:val(f,'l_COM-01'),p_colaboracion:val(f,'l_COL-01'),p_sostenibilidad:val(f,'l_SOS-01')};
+ if(LIDER){rpc('responder_lider',Object.assign({p_codigo:LIDER,p_nombre:f.nombre.value,p_puesto:f.puesto.value,p_correo:f.correo.value||null,p_whatsapp:f.whatsapp.value||null},sc)).then(function(){go(1)},function(err){m.textContent=/cerrada|válido/.test(err.message)?'El código no es válido o el plazo ya cerró.':'No pudimos guardar tus respuestas. Revisa tu conexión e inténtalo de nuevo.'}).then(function(){b.disabled=false;b.textContent=bt});return}
+ rpc('registrar_empresa',Object.assign({p_nombre:f.nombre.value,p_puesto:f.puesto.value,p_correo:f.correo.value,p_whatsapp:f.whatsapp.value,p_empresa:f.empresa.value,p_ciudad:f.ciudad.value,p_empleados:+f.empleados.value||null,p_mostrar_logo:!!(f.mostrar_logo&&f.mostrar_logo.checked)},sc)).then(function(r){
+  var code=r.codigo;CIERRE=r.cierra||r.cierre||null;$('#r-code').value=code;$('#qr-code').value=code;
   send(f).catch(function(){});/* respaldo en Netlify (incluye el logo) */
-  $('#res-save').textContent='Tu registro quedó guardado.';$('#res').hidden=false;$('#res').scrollIntoView({behavior:'smooth'});
- },function(){m.textContent='No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.'}).then(function(){b.disabled=false});
+  REG=true;$('#sh-k').textContent='Listo, '+f.nombre.value.trim().split(' ')[0];$('#res-save').textContent='Tu registro quedó guardado.';
+  buildShare(code);go(1)},function(){m.textContent='No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.'}).then(function(){b.disabled=false;b.textContent=bt});
 });
-document.addEventListener('click',function(e){if(e.target&&e.target.id==='res-lid-copy'){var t=$('#res-lid').textContent;try{navigator.clipboard.writeText(t).then(function(){e.target.textContent='Copiado'})}catch(x){}}});
-/* QR */
+/* compartir: QR, mensaje y enlace de líderes */
 var BASE=/^https?:$/.test(location.protocol)?location.origin+'/encuesta':'/encuesta';
-$('#f-qr').addEventListener('submit',function(e){e.preventDefault();var code=$('#qr-code').value.trim().toUpperCase();if(!code){$('#qr-code').focus();return}
- var cierre=CIERRE&&code===$('#r-code').value?new Date(CIERRE+'T12:00'):new Date(Date.now()+7*864e5),ymd=cierre.getFullYear()+'-'+String(cierre.getMonth()+1).padStart(2,'0')+'-'+String(cierre.getDate()).padStart(2,'0');var url=BASE+'?empresa='+encodeURIComponent(code)+'&cierre='+ymd,box=$('#qr-img');box.textContent='';
+function buildShare(code){
+ var cierre=CIERRE&&code===$('#r-code').value?new Date(CIERRE+'T12:00'):new Date(Date.now()+7*864e5),ymd=cierre.getFullYear()+'-'+String(cierre.getMonth()+1).padStart(2,'0')+'-'+String(cierre.getDate()).padStart(2,'0');
+ var url=BASE+'?empresa='+encodeURIComponent(code)+'&cierre='+ymd,box=$('#qr-img');box.textContent='';
  if(typeof qrcode==='function'){try{var q=qrcode(0,'M');q.addData(url);q.make();box.innerHTML=q.createImgTag(6,2);box.firstChild.alt='Código QR de la encuesta'}catch(err){box.textContent='No se pudo generar el QR.'}}else box.textContent='No se pudo cargar el QR. Usa el enlace.';
- $('#qr-link').textContent=url;
+ $('#qr-link').textContent=url;$('#res-code').textContent=code;$('#dn-code').textContent=code;
  var fecha=cierre.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
- $('#qr-msg').textContent='Queremos que este sea un mejor lugar para trabajar. Contesta 5 preguntas desde tu celular (1 minuto): escanea el QR o entra a '+url+'. Todas las respuestas son anónimas: no pide tu nombre y nadie de la empresa ve respuestas individuales. Tienes hasta el '+fecha+' para contestar. Gracias por tu honestidad.';
- $('#qr-out').hidden=false;$('#qr-copied').textContent='';});
-$('#qr-copy').addEventListener('click',function(){var s=$('#qr-link').textContent,m=$('#qr-copied');function sel(){var r=document.createRange();r.selectNodeContents($('#qr-link'));var w=getSelection();w.removeAllRanges();w.addRange(r);m.textContent='Selecciona y copia el enlace.'}
- try{navigator.clipboard.writeText(s).then(function(){m.textContent='Copiado.'},sel)}catch(e){sel()}});
-/* encuesta colaboradores */
-var EQ=[['Claridad',[['DIA-01','Sé qué se espera de mí.']]],['Identidad',[['IDE-01','Conozco la visión de la empresa y los objetivos que hemos logrado.']]],['Comunicación',[['COM-01','Puedo platicar con mis líderes de los problemas del trabajo con confianza.']]],['Colaboración',[['COL-01','Mis líderes conocen mis metas personales.']]],['Sostenibilidad',[['SOS-01','Me siento cómodo en mi trabajo y me tratan bien.']]]];
-var eq=$('#e-qs'),k=0;EQ.forEach(function(g){var fs=el('div');g[1].forEach(function(q){k++;var d=el('div','q');d.appendChild(el('p',null,k+'. '+q[1]));d.appendChild(lk('e_'+q[0]));if(k===1)d.appendChild(scaleLegend());fs.appendChild(d)});eq.appendChild(fs)});
-$('#f-emp').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#e-msg');var miss=0;EQ.forEach(function(g){g[1].forEach(function(q){if(!f.querySelector('input[name="e_'+q[0]+'"]:checked'))miss++})});
- if(!f.empresa_codigo.value.trim()){m.textContent='Escribe el código de tu empresa.';return}
- if(miss){m.textContent='Faltan '+miss+' preguntas por contestar.';return}var b=f.querySelector('button[type=submit]');b.disabled=true;m.textContent='Enviando…';rpc('responder_equipo',{p_codigo:f.empresa_codigo.value,p_claridad:val(f,'e_DIA-01'),p_identidad:val(f,'e_IDE-01'),p_comunicacion:val(f,'e_COM-01'),p_colaboracion:val(f,'e_COL-01'),p_sostenibilidad:val(f,'e_SOS-01')}).then(function(){send(f).catch(function(){});m.textContent='Gracias. Tus respuestas quedaron guardadas de forma anónima.';f.reset()},function(err){m.textContent=/cerrada|válido/.test(err.message)?'El código no es válido o la encuesta ya cerró.':'No se pudieron enviar. Revisa tu conexión e inténtalo de nuevo.'}).then(function(){b.disabled=false})});
+ $('#sh-cierre').textContent='Cierra el '+cierre.toLocaleDateString('es-MX',{day:'numeric',month:'long'});
+ $('#qr-msg').textContent='Queremos que este sea un mejor lugar para trabajar. Contesta 5 preguntas desde tu celular antes del '+fecha+'.\n\n'+url+'\n\nTodas las respuestas son anónimas.';
+ $('#res-lid').textContent=location.origin+'/lideres?empresa='+encodeURIComponent(code)}
+function copy(txt,btn,ok){var o=btn.textContent;function done(){btn.textContent=ok;setTimeout(function(){btn.textContent=o},1600)}
+ try{navigator.clipboard.writeText(txt).then(done,function(){prompt('Copia el texto:',txt)})}catch(x){prompt('Copia el texto:',txt)}}
+$('#qr-copy').addEventListener('click',function(e){copy($('#qr-msg').textContent,e.currentTarget,'Mensaje copiado')});
+$('#res-lid-copy').addEventListener('click',function(e){copy($('#res-lid').textContent,e.currentTarget,'Enlace copiado')});
+$('#f-qr').addEventListener('submit',function(e){e.preventDefault();var c=$('#qr-code').value.trim().toUpperCase();if(!c){$('#qr-code').focus();return}$('#sh-k').textContent='Tu QR';buildShare(c);go(1)});
+/* encuesta de colaboradores */
+$('#ec-btn').addEventListener('click',function(){var c=$('#e-code');if(!c.value.trim()){$('#ec-msg').textContent='Escribe el código de tu empresa.';c.focus();return}$('#ec-msg').textContent='';c.value=c.value.trim().toUpperCase();go(1)});
+$('#e-code').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#ec-btn').click()}});
+$('#f-emp').addEventListener('submit',function(e){e.preventDefault()});
+function sendTeam(){var f=$('#f-emp'),m=$('#e-msg');m.textContent='';$('#es-h').textContent='Enviando tus respuestas…';$('#es-retry').hidden=true;
+ var miss=firstMissing(f,'e_',EQIDS,EQ);if(miss){jump(miss);return}
+ rpc('responder_equipo',{p_codigo:f.empresa_codigo.value.trim().toUpperCase(),p_claridad:val(f,'e_DIA-01'),p_identidad:val(f,'e_IDE-01'),p_comunicacion:val(f,'e_COM-01'),p_colaboracion:val(f,'e_COL-01'),p_sostenibilidad:val(f,'e_SOS-01')}).then(function(){send(f).catch(function(){});go(1)},function(err){
+  $('#es-h').textContent='No se pudieron enviar.';$('#es-retry').hidden=false;
+  if(/cerrada|válido/.test(err.message)){m.textContent='El código no es válido o la encuesta ya cerró.';$('#es-retry').hidden=true;if(FLOW.indexOf('E-code')>=0){$('#es-retry').hidden=false;$('#es-retry').textContent='Corregir el código';$('#es-retry').dataset.fix=1}}
+  else{m.textContent='Revisa tu conexión e inténtalo de nuevo.';$('#es-retry').textContent='Intentar de nuevo';delete $('#es-retry').dataset.fix}})}
+$('#es-retry').addEventListener('click',function(e){if(e.currentTarget.dataset.fix)jump('E-code');else sendTeam()});
+/* modo líder adicional */
+if(LIDER){$('#r-empfs').hidden=true;$('#r-empfs').querySelectorAll('[required]').forEach(function(x){x.removeAttribute('required')});
+ ['correo','whatsapp'].forEach(function(n){$('#f-reg [name="'+n+'"]').removeAttribute('required')});$('#lb-wa').textContent='WhatsApp (opcional)';$('#lb-co').textContent='Correo (opcional)';
+ var L0=$('#L-hi');L0.querySelector('.wz-k').textContent='Diagnóstico · '+LIDER.replace(/[^A-Z0-9-]/g,'');L0.querySelector('h2').textContent='Te invitaron a contestar como líder.';
+ L0.querySelector('.wz-list').innerHTML='<div><span>1</span>Contestas 5 preguntas</div><div><span>2</span>Tus respuestas se promedian con las de los demás líderes</div>';L0.querySelector('.wz-note').hidden=true;L0.querySelector('.wz-links').hidden=true;
+ $('#ld-h').textContent='¿Quién contestó?';$('#ld-priv').hidden=false;$('#ld-btn').textContent='Enviar mis respuestas';$('#td-p').textContent='Tus respuestas se enviaron y se suman al resultado de los líderes de tu empresa.'}
+/* inicio según el enlace */
+function boot(){var P,c=null,ci=null;try{P=new URLSearchParams(location.search);c=LIDER?null:P.get('empresa');ci=P.get('cierre')}catch(x){}
+ if(LIDER){start('extra');location.hash='#diagnostico';return}
+ if(c){if(ci&&new Date(ci+'T23:59:59')<new Date()){start('closed')}else{$('#e-code').value=c.trim().toUpperCase();
+   if(ci){$('#eh-cierre').textContent='Cierra el '+new Date(ci+'T12:00').toLocaleDateString('es-MX',{day:'numeric',month:'long'})+'.'}start('team')}
+  location.hash='#diagnostico';return}
+ start(location.hash==='#qr'?'qr':'lider')}
+window.addEventListener('hashchange',function(){if(location.hash==='#qr')start('qr')});
+boot();
+
 /* afiliadas */
 var lg=$('#logos');for(var i=0;i<6;i++){var d=el('div','logo empty',i<1?'Tu empresa puede estar aquí':'Logotipo de empresa afiliada');lg.appendChild(d)}
 $('#f-apl').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('#a-msg');if(!f.nombre.value.trim()||!f.correo.value.trim()||!f.generacion.value.trim()){m.textContent='Completa tu nombre, correo y generación.';return}var b=f.querySelector('button[type=submit]');b.disabled=true;m.textContent='Enviando…';send(f).then(function(){m.textContent='Gracias. Tu aplicación llegó a Conumano; te contactaremos pronto.';f.reset()},function(){m.textContent='No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.'}).then(function(){b.disabled=false})});
-/* entrada desde QR */
-try{var P=new URLSearchParams(location.search),c=LIDER?null:P.get('empresa'),ci=P.get('cierre');if(c&&ci&&new Date(ci+'T23:59:59')<new Date()){$('#f-emp').innerHTML='<div class="formhead"><h3>Esta encuesta ya cerró</h3><p class="small">Gracias por tu interés. El plazo para contestar terminó.</p></div>';location.hash='#diagnostico';setTimeout(function(){$('#f-emp').scrollIntoView()},60)}else if(c){$('#e-code').value=c.toUpperCase();location.hash='#diagnostico';setTimeout(function(){$('#f-emp').scrollIntoView()},60)}}catch(e){}
 route();
 })();
 </script>
 
-<script>
-(function(){var c=null;try{var P=new URLSearchParams(location.search);if(/^\/lideres/.test(location.pathname))c=P.get('empresa')}catch(x){}
-if(!c)return;c=c.trim().toUpperCase();
-var q=function(s){return document.querySelector(s)};
-var fs=q('#r-empfs');if(fs){fs.hidden=true;fs.querySelectorAll('[required]').forEach(function(e){e.removeAttribute('required')})}
-['#qr','#f-emp','#res'].forEach(function(s){var e=q(s);if(e)e.hidden=true});
-var st=q('.steps-intro');if(st)st.hidden=true;
-['correo','whatsapp'].forEach(function(n){var e=q('#f-reg [name="'+n+'"]');if(e){e.removeAttribute('required');var l=e.closest('label');if(l&&l.firstChild&&l.firstChild.nodeType===3)l.firstChild.textContent+=' (opcional)'}});
-var h=q('#f-reg .formhead h3');if(h)h.insertAdjacentHTML('afterend','<p class="small">Empresa: <span class="code">'+c.replace(/[^A-Z0-9-]/g,'')+'</span></p>');
-var btn=q('#f-reg button[type=submit]');if(btn)btn.textContent='Enviar mis respuestas';
-location.hash='#diagnostico';
-})();
-</script>
+
 </body>
 </html>

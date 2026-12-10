@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi gafete · Academia Conumano</title>
+<link rel="icon" type="image/png" href="isotipo.png">
+<link rel="apple-touch-icon" href="isotipo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="talento.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="talento.js"></script>
+<style>
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.sw{width:52px;height:30px;border-radius:99px;background:#ccd3d3;position:relative;border:0;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--accent)}.sw[aria-checked=true]::after{left:25px}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><img src="isotipo.png" alt="Conumano"></a><span class="t">Mi gafete</span></header>
+<main>
+ <div class="col" id="v">
+  <p class="note">Cargando tu gafete…</p>
+ </div>
+</main>
+<script>
+(function(){
+var sb=TC.client(),t=new URLSearchParams(location.search).get('t'),G=null,v=document.getElementById('v');
+function err(m){v.innerHTML='<span class="k">Mi gafete</span><h2>No encontramos tu gafete.</h2><p class="lead">'+m+'</p><a class="btn ghost" href="/academia">Ir al registro</a>'}
+if(!t){err('Abre el enlace que recibiste al registrarte.');return}
+function render(){var g=G,st;
+ if(g.estado==='pendiente')st='<div class="box"><b>En revisión.</b> Conumano confirma tu inscripción a la Academia y después tu gafete aparece para las empresas.</div>';
+ else if(g.estado==='rechazado')st='<div class="box"><b>Tu registro no fue aprobado.</b> Escríbenos si crees que es un error.</div>';
+ else if(!g.mayor)st='<div class="box"><b>Tu gafete está guardado.</b> Se mostrará a las empresas cuando cumplas 18 años.</div>';
+ else st='<div class="switch"><div><b>Visible para empresas</b><div class="note">'+(g.visible?'Las empresas aliadas pueden ver tu gafete.':'Tu gafete está oculto.')+'</div></div><button class="sw" id="sw" role="switch" aria-checked="'+g.visible+'" aria-label="Visible para empresas"></button></div>';
+ v.innerHTML='<span class="k">Academia Conumano</span><h2>Hola, '+TC.esc(g.nombre.split(' ')[0])+'.</h2>'+TC.badge(g)+st+
+  '<label class="f">Tu proyecto final (máximo 400 caracteres)<textarea id="proy" maxlength="400" placeholder="Qué hiciste, para quién y qué lograste.">'+TC.esc(g.proyecto||'')+'</textarea></label>'+
+  '<button class="btn" id="save">Guardar proyecto</button>'+
+  '<p class="note">Tus niveles se actualizan cada 2 semanas, cuando tu mentor cierra un tema. Cada palomita del gafete es un tema terminado.</p>';
+ var sw=document.getElementById('sw');if(sw)sw.onclick=function(){var nv=!G.visible;sw.disabled=true;
+  sb.rpc('mi_gafete_guardar',{p_token:t,p_visible:nv,p_proyecto:null}).then(function(r){sw.disabled=false;if(r.error){TC.toast('No se guardó. Intenta de nuevo.');return}G.visible=nv;render();TC.toast(nv?'Tu gafete es visible':'Tu gafete está oculto')})};
+ document.getElementById('save').onclick=function(){var b=this,p=document.getElementById('proy').value;b.disabled=true;
+  sb.rpc('mi_gafete_guardar',{p_token:t,p_visible:null,p_proyecto:p}).then(function(r){b.disabled=false;if(r.error){TC.toast('No se guardó. Intenta de nuevo.');return}G.proyecto=p.trim()||null;render();TC.toast('Proyecto guardado')})}}
+sb.rpc('mi_gafete',{p_token:t}).then(function(r){if(r.error||!r.data){err('El enlace no es válido. Revisa que esté completo.');return}G=r.data;render()});
+})();
+</script>
+</body>
+</html>
