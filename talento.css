@@ -50,7 +50,7 @@ h2{font-size:clamp(26px,5vw,36px);font-weight:700;max-width:22ch}
 .g-top span{font:700 10.5px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .g-top img{width:20px;height:20px}
 .g-id{display:flex;gap:14px;align-items:center}
-.g-av{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--brand);color:var(--accent);display:grid;place-items:center;font:800 18px 'Manrope',sans-serif;flex:none}
+.g-av{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--brand);color:var(--accent);display:grid;place-items:center;font:700 18px 'Manrope',sans-serif;flex:none}
 .g-id b{font-family:'Manrope',sans-serif;font-size:17px;display:block;line-height:1.2}
 .g-id span{font-size:13px;color:var(--muted)}
 .g-lv{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
@@ -62,7 +62,7 @@ h2{font-size:clamp(26px,5vw,36px);font-weight:700;max-width:22ch}
 .g-ft{margin-top:auto;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
 .g-cur{display:flex;flex-direction:column;gap:10px}
 .g-cur div{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
-.g-cur i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px 'Manrope',sans-serif;flex:none}
+.g-cur i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px 'Manrope',sans-serif;flex:none}
 .g-cur .done i{background:var(--brand);color:#fff}.g-cur .now i{background:var(--accent-soft);color:var(--accent)}
 .g-cur b{font-family:'Manrope',sans-serif;font-size:14px;display:block}.g-cur span{font-size:12px;color:var(--muted)}
 .g-dat div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}.g-dat span{color:var(--muted)}
