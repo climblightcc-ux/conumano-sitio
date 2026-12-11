@@ -38,7 +38,7 @@ function render(){var g=G,st;
  v.innerHTML='<span class="k">Academia Conumano</span><h2>Hola, '+TC.esc(g.nombre.split(' ')[0])+'.</h2>'+TC.badge(g)+st+
   '<label class="f">Tu proyecto final (máximo 400 caracteres)<textarea id="proy" maxlength="400" placeholder="Qué hiciste, para quién y qué lograste.">'+TC.esc(g.proyecto||'')+'</textarea></label>'+
   '<button class="btn" id="save">Guardar proyecto</button>'+
-  '<p class="note">Tus niveles se actualizan cada 2 semanas, cuando tu mentor cierra un tema. Cada palomita del gafete es un tema terminado.</p>';
+  '<p class="note">Tus niveles se actualizan cada 2 semanas, cuando tu mentor cierra un tema. Voltea tu gafete para ver tus cursos.</p>';
  var sw=document.getElementById('sw');if(sw)sw.onclick=function(){var nv=!G.visible;sw.disabled=true;
   sb.rpc('mi_gafete_guardar',{p_token:t,p_visible:nv,p_proyecto:null}).then(function(r){sw.disabled=false;if(r.error){TC.toast('No se guardó. Intenta de nuevo.');return}G.visible=nv;render();TC.toast(nv?'Tu gafete es visible':'Tu gafete está oculto')})};
  document.getElementById('save').onclick=function(){var b=this,p=document.getElementById('proy').value;b.disabled=true;
